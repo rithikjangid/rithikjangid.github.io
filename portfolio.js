@@ -73,6 +73,9 @@ let previewTrigger;
 document.querySelectorAll('[data-preview]').forEach(button => {
   button.onclick = () => {
     previewTrigger = button;
+    const links = button.closest('article').querySelectorAll('.card-actions a');
+    $('#preview-run').href = links[0].href;
+    $('#preview-code').href = links[1].href;
     $('#preview-title').textContent = button.dataset.title;
     previewImage.src = button.dataset.preview;
     previewImage.alt = button.querySelector('img').alt;
@@ -124,43 +127,46 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
-// A slow, occasional automatic portrait rotation; manual interaction remains available.
+// Separate depth layers keep the name and orbit legible during a turn.
 const portrait = $('#portrait-spin');
+const rotor = portrait.querySelector('.portrait-turn');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let portraitVisible = false;
-let spinTimer;
-function spinPortrait() {
-  if (reducedMotion.matches || document.hidden || !portraitVisible || portrait.classList.contains('spinning')) return;
+for (let depth = -6; depth <= 6; depth++) {
+  const edge = document.createElement('span');
+  edge.className = 'disc-edge';
+  edge.setAttribute('aria-hidden', 'true');
+  edge.style.setProperty('--depth', depth + 'px');
+  rotor.prepend(edge);
+}
+function centrePortrait() {
+  portrait.style.removeProperty('--pitch');
+  portrait.style.removeProperty('--yaw');
+}
+portrait.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || reducedMotion.matches || portrait.classList.contains('spinning')) return;
+  const box = portrait.getBoundingClientRect();
+  portrait.style.setProperty('--pitch', (0.5 - (e.clientY-box.top)/box.height)*16 + 'deg');
+  portrait.style.setProperty('--yaw', ((e.clientX-box.left)/box.width-0.5)*24 + 'deg');
+});
+portrait.addEventListener('pointerleave', centrePortrait);
+function rotatePortrait() {
+  if (reducedMotion.matches || document.hidden) return;
+  centrePortrait();
   portrait.classList.add('spinning');
 }
-function scheduleSpin(delay = 12000) {
-  clearTimeout(spinTimer);
-  if (reducedMotion.matches || document.hidden || !portraitVisible) return;
-  spinTimer = setTimeout(() => {
-    spinPortrait();
-    scheduleSpin();
-  }, delay);
-}
-portrait.onclick = () => {
-  spinPortrait();
-  scheduleSpin();
-};
-portrait.querySelector('svg').addEventListener('animationend', () => portrait.classList.remove('spinning'));
-reducedMotion.addEventListener('change', () => {
+portrait.onclick = rotatePortrait;
+rotor.addEventListener('animationend', () => portrait.classList.remove('spinning'));
+function motionPreference() {
+  centrePortrait();
   portrait.classList.remove('spinning');
-  scheduleSpin(1800);
-});
-document.addEventListener('visibilitychange', () => scheduleSpin(1800));
-if ('IntersectionObserver' in window) {
-  const portraitObserver = new IntersectionObserver(([entry]) => {
-    portraitVisible = entry.isIntersecting;
-    scheduleSpin(1800);
-  }, {threshold:.5});
-  portraitObserver.observe(portrait);
-} else {
-  portraitVisible = true;
-  scheduleSpin(1800);
+  portrait.disabled = reducedMotion.matches;
+  portrait.setAttribute('aria-label', reducedMotion.matches ? 'Portrait of Rithik Jangid' : 'Spin portrait');
 }
+motionPreference();
+reducedMotion.addEventListener('change', motionPreference);
+setTimeout(() => {
+  if (window.scrollY < 80 && !portrait.matches(':hover, :focus')) rotatePortrait();
+}, 2200);
 
 // Load captures made by automation-lab CI. Keep the local image until the
 // replacement is decoded, so a cold CDN or failed build leaves a usable card.

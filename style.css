@@ -35,7 +35,7 @@ h1 span,main h2 span,.role{color:var(--blue)}
 .social>*{gap:.47rem}.social span{color:var(--muted);font-weight:400}.social span:after{content:'';height:18px;background:#d9dde5;width:1px;margin-left:1rem}
 .social .ico{width:1.2rem;height:1.2rem}.social a:last-child .ico{width:1.29rem;height:1.29rem}
 .portrait{width:105%;margin:-4% 0 -3% -1%;position:relative;isolation:isolate}
-.portrait>svg{width:100%;height:auto;overflow:visible}
+
 .tools{border-block:1px solid var(--line);background:#fafbfe}
 .tools ul{list-style:none;justify-content:space-between;padding:2rem 0;gap:1rem}
 .tools li{gap:.7rem;letter-spacing:-.04em;font:700 1.18rem Display,Arial,sans-serif;color:#222938;white-space:nowrap}
@@ -220,11 +220,11 @@ footer{background:#101827}
 .portrait{display:block;padding:0;border:0;background:transparent;color:inherit;cursor:grab;perspective:1050px;border-radius:30px;touch-action:manipulation}
 .portrait:hover{transform:translateY(-3px)}
 .portrait:active{cursor:grabbing}
-.portrait>svg{display:block;transform-origin:center;backface-visibility:visible;will-change:transform}
-.portrait.spinning>svg{animation:portrait-spin 2.8s cubic-bezier(.46,.03,.34,.98)}
-@keyframes portrait-spin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
-.spin-hint{position:absolute;bottom:5%;right:7%;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);box-shadow:var(--shadow);font-size:1.55rem;font-weight:600;transition:background .2s,transform .2s}
-.portrait:hover .spin-hint{background:var(--accent-soft);transform:rotate(35deg)}
+
+
+
+
+
 .gallery .preview{cursor:zoom-in}
 .gallery .preview:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
 .gallery .caption{gap:.45rem}
@@ -237,5 +237,68 @@ footer{background:#101827}
 .about-story .about-lead{color:var(--ink);font-size:clamp(1.13rem,1.65vw,1.3rem);font-weight:600;line-height:1.6}
 .about-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--blue);font-size:1rem;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:.15rem;margin-top:.4rem}
 .about-link:hover{color:var(--ink)}
-@media(max-width:720px){.spin-hint{width:36px;height:36px;font-size:1.3rem}.about-section{gap:1.1rem}.about-story p{font-size:1.02rem}.section-top{margin-bottom:1.5rem}}
-@media(prefers-reduced-motion:reduce){.portrait:hover,.portrait:hover .spin-hint{transform:none}.portrait.spinning>svg{animation:none!important}.spin-hint{display:none}.portrait{cursor:default}}
+@media(max-width:720px){.about-section{gap:1.1rem}.about-story p{font-size:1.02rem}.section-top{margin-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.portrait:hover,.portrait{cursor:default}}
+
+/* Internship portfolio */
+.hero{padding-block:clamp(2.6rem,4.1vw,4.6rem);min-height:0}
+.hero .available{width:fit-content;padding:.48rem .9rem;border:1px solid var(--line);background:var(--surface);border-radius:99px;font-size:.85rem;line-height:1.4;color:var(--ink)}
+.hero .available span{animation:none;flex-shrink:0}
+.intro-text{max-width:29em}
+.intro-text a{font-weight:700;color:var(--blue);text-underline-offset:3px;text-decoration:underline}
+.hero .social{margin-top:1.65rem}
+.hero .hero-actions{margin-top:1.65rem}
+#projects{padding-block:clamp(3.2rem,5vw,5rem)}
+.section-top p,.section-hint{font-size:1.04rem;line-height:1.6;color:var(--muted)}
+.section-hint{max-width:17em;margin-top:1rem}
+.gallery article{--project:var(--blue);--wash:#eaf0ff}
+.gallery article:nth-child(2){--project:#7340ad;--wash:#f1ebff}
+.gallery article:nth-child(3){--project:#007362;--wash:#def6f0}
+:root[data-theme="dark"] .gallery article{--wash:#192c50;--project:#aac5ff}
+:root[data-theme="dark"] .gallery article:nth-child(2){--project:#d1b4ff;--wash:#312643}
+:root[data-theme="dark"] .gallery article:nth-child(3){--project:#78dfcc;--wash:#113734}
+.gallery .preview{background:var(--wash);padding:14px 14px 0;aspect-ratio:1.5}
+.gallery .preview img{border-radius:9px 9px 0 0;object-fit:cover;object-position:top;box-shadow:0 4px 14px #0b1e4120}
+.expand-hint{position:absolute;right:1.3rem;bottom:.65rem;color:#fff;background:#101827de;border-radius:8px;font-size:1.35rem;width:33px;line-height:33px;text-align:center}
+.gallery .caption{width:100%;display:flex;flex-direction:column;flex:1}
+.gallery .tag{color:var(--project)}
+.gallery .caption>p{margin-bottom:.4rem}
+.gallery .build-note{margin:.25rem 0 .8rem;border-top:1px solid var(--line);padding-top:.7rem}
+.build-note summary{cursor:pointer;font-size:.92rem;line-height:1.5;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.build-note summary::-webkit-details-marker{display:none}
+.build-note summary:after{content:"+";font-size:1.25rem;color:var(--project)}
+.build-note[open] summary:after{content:"−"}
+.gallery .build-note p{font-size:.94rem;margin:.6rem 0 0}
+.preview-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.7rem}
+.preview-actions .btn{min-height:42px;padding:.6rem 1rem;font-size:.92rem}
+#preview-image{max-height:63dvh}
+.jobs article{border-left:4px solid var(--blue)}
+.jobs article+article{border-left:4px solid #9070e3}
+.milestones{margin:1.5rem 0 1.8rem;display:grid;grid-template-columns:1fr 1fr;list-style:none;gap:1rem;padding:0}
+.milestones li{padding:1rem 1.15rem;border-radius:14px;background:var(--light);font-size:.93rem;color:var(--muted);line-height:1.5}
+.milestones strong{display:block;font-size:1.75rem;color:var(--blue);letter-spacing:-.045em}
+@media(max-width:850px){.gallery{grid-template-columns:1fr}.gallery article{display:grid;grid-template-columns:42% 1fr;align-items:stretch}.gallery .preview{aspect-ratio:auto;padding:12px;display:flex;align-items:center}.gallery .preview img{height:auto;object-fit:contain;border-radius:8px}.section-hint{max-width:none}}
+@media(max-width:720px){.hero{padding:2rem 0}.hero .available{margin-inline:auto;font-size:.78rem}.hero .social{margin-top:1.3rem}.gallery article{display:flex;flex-direction:column}.gallery .preview{display:block;aspect-ratio:1.5;padding-bottom:0}.gallery .preview img{height:100%;object-fit:cover}.section-hint{margin-top:.4rem}.milestones{gap:.6rem}.milestones li{padding:.8rem}.preview-actions .btn{flex:1 1 auto}.preview-header h2{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.portrait{cursor:default}}
+
+/* A rigid two-sided disc with a raised orbit and graduated rim. */
+.portrait{perspective:950px;cursor:pointer;container-type:inline-size}
+.portrait-tilt,.portrait-turn{display:block;position:relative;transform-style:preserve-3d}
+.portrait-tilt{transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transition:transform .25s ease-out}
+.portrait-turn{transform-origin:50.36% 53.65%}
+.portrait-front,.orbit-layer{display:block;width:100%;height:auto;overflow:visible;backface-visibility:hidden}
+.portrait-front{transform:translateZ(7px)}
+.orbit-layer{position:absolute;inset:0;transform:translateZ(34px);pointer-events:none}
+.portrait-back,.disc-edge{position:absolute;display:flex;align-items:center;justify-content:center;left:12.86%;top:13.27%;width:75%;height:80.77%;border-radius:50%;pointer-events:none}
+.portrait-back{background:radial-gradient(circle at 35% 20%,#447cff,#153dbd 68%,#102b85);color:white;transform:rotateY(180deg) translateZ(7px);backface-visibility:hidden;font-size:24cqw;font-weight:700;letter-spacing:-.08em;box-shadow:inset 0 0 0 5px #a6c9ff55,inset 0 0 0 16px #163dbe,inset 0 0 0 18px #9fbcff88}
+.portrait-back span{color:#83f6dd}
+.disc-edge{background:linear-gradient(165deg,#95c0ff,#214fcc 38%,#0d2886 70%,#749aff);transform:translateZ(var(--depth))}
+.portrait.spinning .portrait-turn{animation:turn-disc 2.15s cubic-bezier(.36,.04,.24,1)}
+@keyframes turn-disc{
+  0%{transform:translateZ(0) rotateX(0) rotateY(0) rotateZ(0)}
+  16%{transform:translateZ(28px) rotateX(-11deg) rotateY(-19deg) rotateZ(-4deg)}
+  53%{transform:translateZ(50px) rotateX(12deg) rotateY(179deg) rotateZ(5deg)}
+  88%{transform:translateZ(14px) rotateX(-5deg) rotateY(369deg) rotateZ(-2deg)}
+  100%{transform:translateZ(0) rotateX(0) rotateY(360deg) rotateZ(0)}
+}
+@media(prefers-reduced-motion:reduce){.portrait-tilt{transform:none;transition:none}.portrait.spinning .portrait-turn{animation:none!important}}

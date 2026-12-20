@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rithik Jangid — AI Automation &amp; Python | Jaipur</title>
-<meta name="description" content="Rithik Jangid, final-year computer science student in Jaipur and former Python intern at STPI. Explore automation demos, experience and contact details.">
+<title>Rithik Jangid — Python Backend &amp; AI Automation | Jaipur</title>
+<meta name="description" content="Explore Rithik Jangid’s Python and AI automation projects, FastAPI demos and internship experience at STPI. Jaipur, India · Class of 2027.">
 <meta name="theme-color" content="#ffffff" id="theme-color">
+<link rel="canonical" href="https://rithikjangid.github.io/">
+<meta property="og:title" content="Rithik Jangid | Python Backend &amp; AI Automation">
+<meta property="og:description" content="Former Python intern at STPI. Explore three working demos, their source code and my résumé.">
+<meta property="og:url" content="https://rithikjangid.github.io/">
+<meta property="og:type" content="website">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="rithik.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="portfolio.js?v=5" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="portfolio.js?v=6" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,12 +50,12 @@
 <main id="main">
 <section class="wrap hero" aria-labelledby="name">
 <div class="intro">
-<p class="available"><span></span>Open to internships</p>
+<p class="available"><span></span>Open to internships · Jaipur or remote</p>
 <h1 id="name">Rithik Jangid<span>.</span></h1>
-<p class="role">AI Automation <span class="and">&amp;</span> Python Development</p>
-<p class="intro-text">I build practical Python automation and reliable backend APIs, turning everyday business problems into simple, working solutions.</p>
+<p class="role">Python Backend <span class="and">&amp;</span> AI Automation</p>
+<p class="intro-text">I build Python APIs that check orders, route support requests and answer questions from a handbook. At <a href="#experience">STPI</a>, I worked on REST API performance and unit tests.</p>
 <div class="hero-actions">
-<a class="btn blue" href="#projects"><svg class="ico"><use href="#i-layers"/></svg>Explore projects</a>
+<a class="btn blue" href="#projects"><svg class="ico"><use href="#i-layers"/></svg>Try my projects</a>
 <a class="btn outline" href="Rithik-Jangid-AI-Automation.pdf" download><svg class="ico"><use href="#i-file"/></svg>Download résumé</a>
 </div>
 <div class="social">
@@ -60,7 +65,8 @@
 </div>
 </div>
 <button class="portrait" id="portrait-spin" type="button" aria-label="Spin portrait" title="Spin portrait">
-<svg role="img" aria-label="Portrait of Rithik Jangid" viewBox="0 0 560 520" width="560" height="520" xmlns="http://www.w3.org/2000/svg">
+<span class="portrait-tilt"><span class="portrait-turn"><span class="portrait-back" aria-hidden="true">RJ<span>.</span></span>
+<svg class="portrait-front" role="img" aria-label="Portrait of Rithik Jangid" viewBox="0 0 560 520" width="560" height="520" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <clipPath id="bust">
 <path d="M0 944L40 900Q67 854 126 817L153 788Q166 777 193 774L421 688L425 651Q395 623 379 604L355 563Q326 550 322 517L316 460L325 450Q311 435 308 413L300 414L293 438L291 422L285 426L288 411L265 416L274 407Q247 405 232 390L252 395L245 386L258 388L255 377L265 383Q280 371 287 346L273 317L275 280L282 252Q289 219 331 184L350 165L394 150L428 143Q452 121 489 119L505 118L497 114L520 116L543 109L567 111L611 129L601 119L623 132L639 134L627 126L651 136L668 149L680 150L708 164L696 162L719 178L712 179L735 202L741 213L752 219L759 235L754 235L770 249L778 281L771 310L775 325Q774 354 743 401L740 425C751 428 750 451 743 470L732 500Q732 531 700 536L681 614L703 635L718 667L747 688L835 719Q927 749 1024 781L1024 1254H0Z"/>
@@ -81,6 +87,8 @@
 <image href="rithik.jpg" width="1024" height="1254" clip-path="url(#bust)" style="filter:grayscale(1) contrast(1.11)"/>
 </g>
 </g>
+</svg>
+<svg class="orbit-layer" aria-hidden="true" viewBox="0 0 560 520" width="560" height="520" xmlns="http://www.w3.org/2000/svg">
 <g class="draw" stroke="#204cff" fill="none" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(65 112) rotate(-14)">
 <path d="M19 4 1 16l17 13M48 4 66 16 48 29M40-5 26 38"/>
@@ -96,7 +104,7 @@
 <circle cx="57" cy="434" r="8.8" fill="#204cff"/>
 <circle cx="501" cy="267" r="5.3" fill="#204cff"/>
 </svg>
-<span class="spin-hint" aria-hidden="true">↻</span>
+</span></span>
 </button>
 </section>
 <section class="tools" aria-label="Technical skills">
@@ -111,47 +119,51 @@
 </section>
 <section id="projects" class="wrap section">
 <div class="section-top"><h2>Featured projects<span>.</span></h2>
-<p>Three browser-based applications with working Python backends.</p></div>
+<p>Run the demos in your browser or explore the code on GitHub.</p></div>
 <div class="gallery">
 <article><button class="preview" type="button" data-preview="order-audit.jpg" data-title="Automated Order Verification" aria-haspopup="dialog" aria-label="Expand Automated Order Verification screenshot">
 <img src="order-audit.jpg" width="1160" height="824" alt="Order verification demo showing delivery fee checks" loading="lazy" decoding="async">
-</button><div class="caption">
+<span class="expand-hint" aria-hidden="true">⤢</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; SQLite</div><h3>Automated Order Verification</h3><p>Check delivery charges, catch duplicate orders and audit a batch of sample transactions.</p>
+<details class="build-note"><summary>Duplicate detection</summary><p>SQLite stores each order ID with its original details. An identical retry reuses the saved result. A changed amount with the same ID returns HTTP 409 for review.</p></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/orders.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/automated-order-verification" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 <article><button class="preview" type="button" data-preview="enquiry-draft.jpg" data-title="Customer Enquiry Automation" aria-haspopup="dialog" aria-label="Expand Customer Enquiry Automation screenshot">
 <img src="enquiry-draft.jpg" width="1160" height="870" alt="Customer enquiry demo showing routing and draft review" loading="lazy" decoding="async">
-</button><div class="caption">
+<span class="expand-hint" aria-hidden="true">⤢</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; scikit-learn</div><h3>Customer Enquiry Automation</h3><p>Compare TF-IDF scores, edit a suggested reply and approve it locally or escalate it for human review.</p>
+<details class="build-note"><summary>Message classification</summary><p>Character-level TF-IDF compares an enquiry with labelled examples. A weak match or a message with competing requests goes to human review. Approving a draft never sends it.</p></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/routing.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/customer-enquiry-automation" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 <article><button class="preview" type="button" data-preview="policy-total.jpg" data-title="Product &amp; Policy Assistant" aria-haspopup="dialog" aria-label="Expand Product &amp; Policy Assistant screenshot">
 <img src="policy-total.jpg" width="1160" height="794" alt="Product and policy assistant showing an answer with handbook sources" loading="lazy" decoding="async">
-</button><div class="caption">
+<span class="expand-hint" aria-hidden="true">⤢</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; TF-IDF</div><h3>Product &amp; Policy Assistant</h3><p>Calculate itemised totals with delivery, check cited handbook entries and flag questions that need support.</p>
+<details class="build-note"><summary>Source retrieval</summary><p>The assistant matches a question to handbook passages and cites the relevant entries. It calculates totals from the listed prices and shipping rule. Unclear questions go to support.</p></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/assistant.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 </div>
 <p class="lab-note">Python runs in your browser. The first load may take a minute or more. Wait for “Ready” at the top, then try the sample data. <a href="https://rithikjangid.github.io/automation-lab/" target="_blank" rel="noopener">Open the full lab ↗</a></p>
 </section>
 <section class="experience" id="experience">
 <div class="wrap section split">
-<div><h2>Experience<span>.</span></h2></div>
+<div><h2>Experience<span>.</span></h2><p class="section-hint">Two internships in backend and frontend development.</p></div>
 <div class="jobs">
 <article><p class="time">Jun – Jul 2025</p><h3>Python Developer Intern</h3><p class="org">STPI · Software Technology Parks of India</p>
-<p>Optimised REST APIs, refactored legacy Python code and improved unit test coverage.</p></article>
-<article><p class="time">Jul – Aug 2024</p><h3>Frontend Intern</h3><p class="org">Bussibees Ed-tech Pvt. Ltd.</p><p>Developed responsive components for an education platform using HTML, CSS and JavaScript.</p></article>
+<p>I optimised Python code for REST APIs, improving data processing throughput by 25%. I also refactored legacy code and added unit tests, helping reduce production bugs by 15%.</p></article>
+<article><p class="time">Jul – Aug 2024</p><h3>Frontend Intern</h3><p class="org">Bussibees Ed-tech Pvt. Ltd.</p><p>I built responsive components for an education platform using HTML, CSS and JavaScript.</p></article>
 </div>
 </div></section>
 <section class="wrap section split about-section" id="about">
-<div><h2>About me<span>.</span></h2></div>
+<div><h2>About me<span>.</span></h2><p class="section-hint">Jaipur, India · Class of 2027</p></div>
 <div class="story about-story">
-<p class="about-lead">I’m a Computer Science and Engineering student at Poornima College of Engineering, Jaipur (2027), with hands-on experience in Python development and web technologies.</p>
-<p>My focus is on backend development, intelligent automation and building dependable, easy-to-use software. I’m looking for internship opportunities where I can contribute to real projects and continue growing as a developer.</p>
+<p class="about-lead">I study Computer Science and Engineering at Poornima College of Engineering in Jaipur and expect to graduate in 2027.</p>
+<p>I’m interested in the decisions behind automation. When should a system ignore a duplicate order? When should a support request go to a person? I use those questions to design APIs and test edge cases.</p>
+<ul class="milestones"><li><strong>Top 10</strong>of 128 teams at MUJX 2024</li><li><strong>150+</strong>problems solved on CodeChef</li></ul>
 <a class="about-link" href="Rithik-Jangid-AI-Automation.pdf" download>View my résumé <span aria-hidden="true">↗</span></a>
 </div></section>
 </main>
 <footer id="contact">
 <div class="wrap section">
 <h2>Let’s get in touch.</h2>
-<p>Open to Python development and AI automation internships in Jaipur or remotely.</p>
+<p>I’m looking for a Python backend or AI automation internship in Jaipur or with a remote team in India.</p>
 <div class="mailbox">
 <a href="mailto:reetikjangid3644@gmail.com">reetikjangid3644@gmail.com</a>
 <button id="copy" aria-label="Copy email address" title="Copy email address"><svg class="ico"><use href="#i-copy"/></svg></button>
@@ -163,7 +175,7 @@
 <dialog class="preview-dialog" id="project-preview" aria-labelledby="preview-title">
 <div class="preview-shell">
 <div class="preview-header"><h2 id="preview-title"></h2><button id="preview-close" type="button" class="preview-close" aria-label="Close screenshot">×</button></div>
-<img id="preview-image" alt="">
+<img id="preview-image" alt=""><div class="preview-actions"><a id="preview-run" class="btn blue" target="_blank" rel="noopener">Open live demo ↗</a><a id="preview-code" class="btn outline" target="_blank" rel="noopener">View source ↗</a></div>
 </div>
 </dialog>
 <button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
