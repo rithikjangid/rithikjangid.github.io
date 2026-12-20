@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rithik Jangid — AI Automation &amp; Python | Jaipur</title>
 <meta name="description" content="Rithik Jangid, final-year computer science student in Jaipur and former Python intern at STPI. Explore automation demos, experience and contact details.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" id="theme-color">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="rithik.jpg" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="portfolio.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="portfolio.js?v=2" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,13 +30,17 @@
 <a href="#home" class="brand" aria-label="Rithik Jangid home"><img src="mark.svg" width="55" height="37" alt=""></a>
 <nav aria-label="Main" id="links">
 <a href="#home" aria-current="location">Home</a>
-<a href="#projects">Demos</a>
+<a href="#projects">Projects</a>
 <a href="#experience">Experience</a>
 <a href="#about">About</a>
 </nav>
+<div class="header-actions">
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button>
 <a href="#contact" class="btn dark talk"><svg class="ico"><use href="#i-mail"/></svg>Get in touch</a>
+</div>
 <button class="hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </div>
+<div class="scroll-progress" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="wrap hero" aria-labelledby="name">
@@ -44,9 +48,9 @@
 <p class="available"><span></span>Open to internships</p>
 <h1 id="name">Rithik Jangid<span>.</span></h1>
 <p class="role">AI Automation <span class="and">&amp;</span> Python Development</p>
-<p class="intro-text">At STPI, I worked on Python REST APIs and unit tests. Now I’m exploring how to catch order errors and route customer enquiries while finishing my B.Tech in Jaipur.</p>
+<p class="intro-text">Final-year Computer Science student and former Python Developer Intern at STPI. I build reliable REST APIs and practical automation tools, from order verification to source-grounded policy assistants.</p>
 <div class="hero-actions">
-<a class="btn blue" href="#projects"><svg class="ico"><use href="#i-layers"/></svg>Try the demos</a>
+<a class="btn blue" href="#projects"><svg class="ico"><use href="#i-layers"/></svg>Explore projects</a>
 <a class="btn outline" href="Rithik-Jangid-AI-Automation.pdf" download><svg class="ico"><use href="#i-file"/></svg>Download résumé</a>
 </div>
 <div class="social">
@@ -105,18 +109,24 @@
 </ul>
 </section>
 <section id="projects" class="wrap section">
-<div class="section-top"><h2>Automation lab<span>.</span></h2>
-<p>Three live Python applications with sample data. Explore each demo and its source code.</p></div>
+<div class="section-top"><h2>Featured projects<span>.</span></h2>
+<p>Three live Python applications. Try the real backend, inspect the code, or expand each screenshot.</p></div>
 <div class="gallery">
-<article><img src="orders.svg" width="420" height="260" alt=""><div class="caption">
+<article><button class="preview" type="button" data-preview="order-verification.png" data-title="Automated Order Verification" aria-haspopup="dialog" aria-label="Expand Automated Order Verification screenshot">
+<img src="order-verification.png" width="1348" height="936" alt="Order verification interface flags a delivery overcharge and shows the JSON result" loading="lazy" decoding="async">
+<span class="preview-indicator" aria-hidden="true">Expand screenshot ↗</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; SQLite</div><h3>Automated Order Verification</h3><p>Verify delivery fees, detect duplicate order IDs and handle conflicting orders with manual review.</p>
-<details><summary>How it works</summary><p>A validated webhook checks fees in integer paise and stores decisions in SQLite. Identical retries replay the result and conflicting details are rejected.</p></details><a class="btn blue" href="https://rithik-automation-lab.onrender.com/orders.html" target="_blank" rel="noopener">Live demo ↗</a> <a class="btn outline" href="https://github.com/rithikjangid/automated-order-verification" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article><img src="router.svg" width="420" height="260" alt=""><div class="caption">
+<details><summary>How it works</summary><p>A validated webhook checks fees in integer paise and stores decisions in SQLite. Identical retries replay the result and conflicting details are rejected.</p></details><div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/orders.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/automated-order-verification" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+<article><button class="preview" type="button" data-preview="customer-enquiry.png" data-title="Customer Enquiry Automation" aria-haspopup="dialog" aria-label="Expand Customer Enquiry Automation screenshot">
+<img src="customer-enquiry.png" width="1348" height="936" alt="Customer enquiry routes a damaged-item request to returns with a draft reply and similarity scores" loading="lazy" decoding="async">
+<span class="preview-indicator" aria-hidden="true">Expand screenshot ↗</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; scikit-learn</div><h3>Customer Enquiry Automation</h3><p>Classify messages into sales, delivery or returns, draft replies and flag ambiguous enquiries for human review.</p>
-<details><summary>How it works</summary><p>TF-IDF similarity and topic rules suggest a queue. Clear matches receive a draft that requires approval. Mixed and unclear enquiries are escalated.</p></details><a class="btn blue" href="https://rithik-automation-lab.onrender.com/routing.html" target="_blank" rel="noopener">Live demo ↗</a> <a class="btn outline" href="https://github.com/rithikjangid/customer-enquiry-automation" target="_blank" rel="noopener">GitHub ↗</a></div></article>
-<article><img src="quotes.svg" width="420" height="260" alt=""><div class="caption">
+<details><summary>How it works</summary><p>TF-IDF similarity and topic rules suggest a queue. Clear matches receive a draft that requires approval. Mixed and unclear enquiries are escalated.</p></details><div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/routing.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/customer-enquiry-automation" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+<article><button class="preview" type="button" data-preview="product-policy-assistant.png" data-title="Product &amp; Policy Assistant" aria-haspopup="dialog" aria-label="Expand Product &amp; Policy Assistant screenshot">
+<img src="product-policy-assistant.png" width="1348" height="936" alt="Policy assistant answers a scarf-care question and cites handbook source S03" loading="lazy" decoding="async">
+<span class="preview-indicator" aria-hidden="true">Expand screenshot ↗</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; TF-IDF</div><h3>Product &amp; Policy Assistant</h3><p>Answer product and policy questions from a sample handbook, with cited sources and a support fallback.</p>
-<details><summary>How it works</summary><p>TF-IDF ranks handbook sections and checks coverage. The assistant returns the original passage and source, or refers unclear questions to support.</p></details><a class="btn blue" href="https://rithik-automation-lab.onrender.com/assistant.html" target="_blank" rel="noopener">Live demo ↗</a> <a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<details><summary>How it works</summary><p>TF-IDF ranks handbook sections and checks coverage. The assistant returns the original passage and source, or refers unclear questions to support.</p></details><div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/assistant.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 </div>
 <p class="lab-note">All three demos share one hosted FastAPI service. Use fictional sample data. The free server may take a minute to wake up. <a href="https://rithik-automation-lab.onrender.com/" target="_blank" rel="noopener">Open the full lab ↗</a></p>
 </section>
@@ -152,9 +162,11 @@
 <a href="https://github.com/rithikjangid" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener">LinkedIn</a><a href="Rithik-Jangid-AI-Automation.pdf" download>Résumé</a>
 </div></div>
 </footer>
-<dialog id="lab" aria-labelledby="lab-title"><div class="inside">
-<button class="x" aria-label="Close demo" type="button"><svg class="ico"><use href="#i-close"/></svg></button>
-<p class="type">Automation lab</p><h2 id="lab-title"></h2>
-<div id="lab-content"></div>
-</div></dialog>
+<dialog class="preview-dialog" id="project-preview" aria-labelledby="preview-title">
+<div class="preview-shell">
+<div class="preview-header"><h2 id="preview-title"></h2><button id="preview-close" type="button" class="preview-close" aria-label="Close screenshot">×</button></div>
+<img id="preview-image" alt="">
+</div>
+</dialog>
+<button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 </body></html>
