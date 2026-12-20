@@ -16,6 +16,8 @@
 <link rel="preload" href="rithik.jpg" as="image">
 <link rel="stylesheet" href="style.css?v=7">
 <script src="portfolio.js?v=6" defer></script>
+<link rel="stylesheet" href="motion.css?v=1">
+<script src="motion.js?v=1" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +42,7 @@
 <a href="#about">About</a>
 </nav>
 <div class="header-actions">
+<button hidden type="button" class="motion-switch" aria-label="Pause animations" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-motion" d="M5 4h5v16H5zM14 4h5v16h-5z"/><path class="resume-motion" d="M6 3v18l15-9z"/></svg></button>
 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button>
 <a href="#contact" class="btn dark talk"><svg class="ico"><use href="#i-mail"/></svg>Get in touch</a>
 </div>
