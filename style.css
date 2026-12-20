@@ -221,7 +221,7 @@ footer{background:#101827}
 .portrait:hover{transform:translateY(-3px)}
 .portrait:active{cursor:grabbing}
 .portrait>svg{display:block;transform-origin:center;backface-visibility:visible;will-change:transform}
-.portrait.spinning>svg{animation:portrait-spin 1.15s cubic-bezier(.42,0,.25,1)}
+.portrait.spinning>svg{animation:portrait-spin 2.8s cubic-bezier(.46,.03,.34,.98)}
 @keyframes portrait-spin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
 .spin-hint{position:absolute;bottom:5%;right:7%;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);box-shadow:var(--shadow);font-size:1.55rem;font-weight:600;transition:background .2s,transform .2s}
 .portrait:hover .spin-hint{background:var(--accent-soft);transform:rotate(35deg)}
