@@ -1,52 +1,61 @@
 (() => {
   const doc = document.documentElement;
-  const button = document.querySelector('.motion-switch');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const portraitButton = document.querySelector('#portrait-spin');
-  let paused = false;
-  try { paused = localStorage.getItem('rj-motion') === 'off'; } catch {}
-  function apply() {
-    doc.dataset.motion = paused || reduce.matches ? 'off' : 'on';
-    button.setAttribute('aria-pressed', String(paused));
-    button.title = paused ? 'Resume animations' : 'Pause animations';
-    button.setAttribute('aria-label', button.title);
-    portraitButton.classList.remove('spinning');
-  }
-  apply();
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    paused = !paused;
-    apply();
-    try { localStorage.setItem('rj-motion', doc.dataset.motion); } catch {}
-  });
-  reduce.addEventListener('change',apply);
-  document.querySelectorAll('.tools li').forEach((el,i)=>el.style.setProperty('--i',i));
+  const updatePreference = () => { doc.dataset.motion = reduce.matches ? 'off' : 'on'; };
+  updatePreference();
+  reduce.addEventListener('change', updatePreference);
+
+  document.querySelectorAll('.tools li').forEach((el, i) => el.style.setProperty('--i', i));
   if ('IntersectionObserver' in window) {
     const enter = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
         entry.target.classList.add('in-view');
         enter.unobserve(entry.target);
       }
-    },{threshold:.1});
-    document.querySelectorAll('.gallery article').forEach((el,i)=>{
-      el.style.setProperty('--i',i);
-      enter.observe(el);
-    });
-  }
-  document.querySelectorAll('.hero, .gallery article').forEach(el=>{
-    let frame = 0;
-    el.addEventListener('pointermove',e=>{
-      if (frame || paused || reduce.matches || e.pointerType !== 'mouse') return;
-      frame=requestAnimationFrame(()=>{
-        frame=0;
-        const rect=el.getBoundingClientRect();
-        el.style.setProperty('--mx', ((e.clientX-rect.left)/rect.width*100)+'%');
-        el.style.setProperty('--my', ((e.clientY-rect.top)/rect.height*100)+'%');
+    }, { threshold: .12 });
+    for (const group of ['.gallery article', '.milestones li']) {
+      document.querySelectorAll(group).forEach((el, i) => {
+        el.style.setProperty('--i', i);
+        enter.observe(el);
       });
-    },{passive:true});
-    el.addEventListener('pointerleave',()=>{
-      cancelAnimationFrame(frame); frame=0;
-      el.style.removeProperty('--mx'); el.style.removeProperty('--my');
+    }
+  }
+
+  // Ease the pointer highlight to its target and stop work when settled.
+  for (const el of document.querySelectorAll('.hero, .gallery article')) {
+    const baseX = el.matches('.hero') ? 77 : 50;
+    const baseY = el.matches('.hero') ? 44 : 20;
+    let x = baseX, y = baseY, targetX = x, targetY = y, frame = 0, previous = 0;
+    function ease(now) {
+      frame = 0;
+      if (reduce.matches) {
+        el.style.removeProperty('--mx');
+        el.style.removeProperty('--my');
+        x = targetX = baseX; y = targetY = baseY; previous = 0;
+        return;
+      }
+      const blend = 1 - Math.exp(-Math.min(48, previous ? now - previous : 16) / 98);
+      previous = now;
+      x += (targetX - x) * blend; y += (targetY - y) * blend;
+      if (Math.abs(x - targetX) + Math.abs(y - targetY) < .12) {
+        x = targetX; y = targetY; previous = 0;
+      } else frame = requestAnimationFrame(ease);
+      el.style.setProperty('--mx', x.toFixed(2) + '%');
+      el.style.setProperty('--my', y.toFixed(2) + '%');
+    }
+    const start = () => { if (!frame) frame = requestAnimationFrame(ease); };
+    el.addEventListener('pointermove', event => {
+      if (reduce.matches || event.pointerType !== 'mouse') return;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = (event.clientX - rect.left) / rect.width * 100;
+      targetY = (event.clientY - rect.top) / rect.height * 100;
+      start();
+    }, { passive: true });
+    el.addEventListener('pointerleave', () => {
+      targetX = baseX; targetY = baseY; start();
     });
-  });
+    reduce.addEventListener('change', start);
+  }
 })();

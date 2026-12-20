@@ -12,8 +12,8 @@
 .gallery article{border-radius:21px}
 .gallery article:hover,.gallery article:focus-within{border-color:var(--project);box-shadow:0 18px 38px color-mix(in srgb,var(--project) 12%,transparent)}
 .gallery .preview{background:radial-gradient(ellipse at var(--mx,50%) var(--my,20%),color-mix(in srgb,var(--project) 20%,var(--wash)),var(--wash) 68%)}
-.gallery .preview img{transition:transform .48s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.gallery .preview:hover img{transform:scale(1.04) translateY(-2px)}
+.gallery .preview img{transition:transform .65s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.gallery .preview:hover img{transform:scale(1.025) translateY(-2px)}
 .gallery .expand-hint{opacity:0;transition:opacity .24s}
 .preview:is(:hover,:focus-visible) .expand-hint{opacity:1}
 .gallery .card-actions .blue{background:var(--project);box-shadow:none}
@@ -26,35 +26,62 @@
 .jobs article:hover,.milestones li:hover{translate:0 -4px;box-shadow:var(--shadow)}
 .social a{transition:color .25s,translate .25s}
 .social a:hover{translate:0 -2px;color:var(--blue)}
-.motion-switch{display:grid;place-items:center;height:40px;width:40px;border-radius:50%;background:var(--surface);color:var(--muted);border:1px solid var(--line);flex:none}
-.motion-switch svg{width:17px;height:17px;fill:currentColor}
-.motion-switch:hover{background:var(--accent-soft);color:var(--blue)}
-.motion-switch[aria-pressed=false] .resume-motion,.motion-switch[aria-pressed=true] .pause-motion{display:none}
 @keyframes intro-enter{from{opacity:0;translate:0 12px}}
-@keyframes skill-lift{0%,26%,100%{translate:0 0;rotate:0deg}11%{translate:0 -5px;rotate:4deg}}
-@keyframes drift-mark{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes skill-lift{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:3deg}}
+@keyframes drift-mark{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @keyframes hue-travel{to{background-position:100% 50%}}
 @keyframes grid-drift{to{background-position:24px 24px}}
-@keyframes project-enter{from{opacity:0;translate:0 22px}}
+@keyframes project-enter{from{opacity:0;translate:0 12px}}
 @media(prefers-reduced-motion:no-preference){
-.intro>*{animation:intro-enter .58s ease-out backwards}
+.intro>*{animation:intro-enter .85s ease-out backwards}
 .intro h1{animation-delay:.08s}
-.hero .role{animation:intro-enter .58s .14s ease-out backwards,hue-travel 6s ease-in-out infinite alternate}
+.hero .role{animation:intro-enter .85s .14s ease-out backwards,hue-travel 12s ease-in-out infinite alternate}
 .intro .intro-text{animation-delay:.2s}
 .intro .hero-actions{animation-delay:.26s}
 .intro .social{animation-delay:.32s}
 .hero .available span{animation:pulse 3s ease-in-out infinite}
-.hero:after{animation:grid-drift 14s linear infinite}
-.orbit-layer .draw>g{animation:drift-mark 5s ease-in-out infinite}
-.orbit-layer .draw>g+g{animation-delay:-2.5s}
-.tools li svg{animation:skill-lift 8s ease-in-out infinite;animation-delay:calc(var(--i,0)*.26s)}
-.gallery article.in-view{animation:project-enter .56s cubic-bezier(.18,.78,.18,1) backwards;animation-delay:calc(var(--i,0)*.1s)}
+.hero:after{animation:grid-drift 25s linear infinite}
+.orbit-layer .draw>g{animation:drift-mark 7s ease-in-out infinite}
+.orbit-layer .draw>g+g{animation-delay:-3.5s}
+.tools li svg{animation:skill-lift 7s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.65s)}
+.gallery article.in-view{animation:project-enter .78s cubic-bezier(.18,.78,.18,1) backwards;animation-delay:calc(var(--i,0)*.1s)}
 }
 :root[data-motion=off] *,:root[data-motion=off] *:before,:root[data-motion=off] *:after{animation:none!important;transition:none!important;scroll-behavior:auto}
 :root[data-motion=off] .portrait-tilt{transform:none}
 :root[data-motion=off] .reveal-ready{opacity:1;transform:none}
 @media(max-width:1120px){.theme-label{display:none}.theme-toggle{width:40px;height:40px;min-width:40px;padding:0}}
 @media(max-width:900px) and (min-width:721px){nav{left:42%;gap:.8rem}.talk .ico{display:none}.talk{padding-inline:.7rem}.header-actions{gap:.3rem}}
-@media(max-width:720px){.hero:after{inset:40% 0 0}.motion-switch{height:38px;width:38px}.hero .role{max-width:100%}.gallery .expand-hint{opacity:1}}
-@media(max-width:410px){.header-actions .talk .ico{display:none}.header-actions .talk{padding-inline:.62rem}.bar{gap:.3rem!important}.header-actions{gap:.25rem}.motion-switch,.theme-toggle{min-width:34px;width:34px;height:34px;min-height:34px}}
-@media(prefers-reduced-motion:reduce){.motion-switch{display:none}.jobs article:hover,.milestones li:hover,.social a:hover{translate:none}.gallery .preview:hover img{transform:none}}
+@media(max-width:720px){.hero:after{inset:40% 0 0}.hero .role{max-width:100%}.gallery .expand-hint{opacity:1}}
+@media(max-width:410px){.header-actions .talk .ico{display:none}.header-actions .talk{padding-inline:.62rem}.bar{gap:.3rem!important}.header-actions{gap:.25rem}.theme-toggle{min-width:34px;width:34px;height:34px;min-height:34px}}
+@media(prefers-reduced-motion:reduce){.jobs article:hover,.milestones li:hover,.social a:hover{translate:none}.gallery .preview:hover img{transform:none}}
+
+/* Smooth, independent motion; no on-page playback control. */
+@keyframes turn-disc {
+  from { transform: translateZ(0) rotateY(0deg); }
+  to { transform: translateZ(0) rotateY(360deg); }
+}
+.portrait.spinning .portrait-turn{animation:turn-disc 2.85s cubic-bezier(.45,0,.55,1)}
+.portrait-orbit{animation-duration:24s}
+.portrait-tilt{transition:transform .48s cubic-bezier(.2,.75,.25,1)}
+.reveal-ready{transition:opacity .82s ease,transform .82s cubic-bezier(.22,.61,.36,1)}
+.gallery article{transition:transform .48s cubic-bezier(.22,.61,.36,1),border-color .4s,box-shadow .48s}
+.btn{transition:transform .32s cubic-bezier(.22,.61,.36,1),background-color .32s,border-color .32s,color .32s,box-shadow .32s}
+.btn .ico{transition:transform .36s cubic-bezier(.22,.61,.36,1)}
+.btn:hover .ico{transform:translateX(3px)}
+.btn:active{transform:translateY(0) scale(.98)}
+nav a:after{transform-origin:center;transition:transform .36s cubic-bezier(.22,.61,.36,1)}
+.milestones strong{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.milestones li:hover strong{transform:translateY(-2px)}
+.jobs article,.milestones li{transition:translate .42s cubic-bezier(.22,.61,.36,1),box-shadow .42s}
+footer{background:radial-gradient(ellipse at 90% 10%,#233b6b 0,transparent 53%),#101827;background-size:150% 150%;background-position:0 0}
+@keyframes footer-glow{to{background-position:100% 75%}}
+@keyframes highlight-enter{from{opacity:0;translate:0 10px}}
+@media(prefers-reduced-motion:no-preference){
+  footer{animation:footer-glow 16s ease-in-out infinite alternate}
+  .milestones li.in-view{animation:highlight-enter .78s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0)*.12s)}
+  .hero .available span{animation-duration:4s}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition:none!important}
+  .btn:hover,.btn:hover .ico,.btn:active,.milestones li:hover strong{transform:none}
+}
