@@ -14,7 +14,7 @@
         enter.unobserve(entry.target);
       }
     }, { threshold: .12 });
-    for (const group of ['.gallery article', '.milestones li']) {
+    for (const group of ['.gallery article', '.milestones li', '.focus-card']) {
       document.querySelectorAll(group).forEach((el, i) => {
         el.style.setProperty('--i', i);
         enter.observe(el);

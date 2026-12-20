@@ -19,8 +19,8 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </script>
 <link rel="stylesheet" href="style.css?v=7">
 <script src="portfolio.js?v=7" defer></script>
-<link rel="stylesheet" href="motion.css?v=3">
-<script src="motion.js?v=3" defer></script>
+<link rel="stylesheet" href="motion.css?v=4">
+<script src="motion.js?v=4" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <p class="available"><span></span>Open to internships · Jaipur or remote</p>
 <h1 id="name">Rithik Jangid<span>.</span></h1>
 <p class="role">Python Backend <span class="and">&amp;</span> AI Automation</p>
-<p class="intro-text">I build Python APIs that check orders, route support requests and answer questions from a handbook. At <a href="#experience">STPI</a>, I worked on REST API performance and unit tests.</p>
+<p class="intro-text">I build reliable Python APIs and automation systems for order verification, customer support and knowledge retrieval. At <a href="#experience">STPI</a>, I worked on API performance, refactoring and automated tests.</p>
 <div class="hero-actions">
 <a class="btn blue" href="#projects"><svg class="ico"><use href="#i-layers"/></svg>Try my projects</a>
 <a class="btn outline" href="Rithik-Jangid-AI-Automation.pdf" download><svg class="ico"><use href="#i-file"/></svg>Download résumé</a>
@@ -125,35 +125,44 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </section>
 <section id="projects" class="wrap section">
 <div class="section-top"><h2>Featured projects<span>.</span></h2>
-<p>Run the demos in your browser or explore the code on GitHub.</p></div>
+<p>Three working Python applications with interactive demos, source code and clear business use cases.</p></div>
 <div class="gallery">
 <article><button class="preview" type="button" data-preview="order-audit.jpg" data-title="Automated Order Verification" aria-haspopup="dialog" aria-label="Expand Automated Order Verification screenshot">
 <img src="order-audit.jpg" width="1160" height="824" alt="Order verification demo showing delivery fee checks" loading="lazy" decoding="async">
 <span class="expand-hint" aria-hidden="true">⤢</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; SQLite</div><h3>Automated Order Verification</h3><p>Check delivery charges, catch duplicate orders and audit a batch of sample transactions.</p>
-<details class="build-note"><summary>Duplicate detection</summary><p>SQLite stores each order ID with its original details. An identical retry reuses the saved result. A changed amount with the same ID returns HTTP 409 for review.</p></details>
+<div class="project-proof"><span class="proof-label">Try in the demo</span><strong>Audit six sample orders</strong><span class="proof-result">₹120 in sample fee discrepancies</span></div><details class="build-note"><summary>Duplicate detection</summary><p>SQLite stores each order ID with its original details. An identical retry reuses the saved result. A changed amount with the same ID returns HTTP 409 for review.</p></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/orders.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/automated-order-verification" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 <article><button class="preview" type="button" data-preview="enquiry-draft.jpg" data-title="Customer Enquiry Automation" aria-haspopup="dialog" aria-label="Expand Customer Enquiry Automation screenshot">
 <img src="enquiry-draft.jpg" width="1160" height="870" alt="Customer enquiry demo showing routing and draft review" loading="lazy" decoding="async">
 <span class="expand-hint" aria-hidden="true">⤢</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; scikit-learn</div><h3>Customer Enquiry Automation</h3><p>Compare TF-IDF scores, edit a suggested reply and approve it locally or escalate it for human review.</p>
-<details class="build-note"><summary>Message classification</summary><p>Character-level TF-IDF compares an enquiry with labelled examples. A weak match or a message with competing requests goes to human review. Approving a draft never sends it.</p></details>
+<div class="project-proof"><span class="proof-label">Try in the demo</span><strong>Route a mixed request</strong><span class="proof-result">Human review when a match is unclear</span></div><details class="build-note"><summary>Message classification</summary><p>Character-level TF-IDF compares an enquiry with labelled examples. A weak match or a message with competing requests goes to human review. Approving a draft never sends it.</p></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/routing.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/customer-enquiry-automation" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 <article><button class="preview" type="button" data-preview="policy-total.jpg" data-title="Product &amp; Policy Assistant" aria-haspopup="dialog" aria-label="Expand Product &amp; Policy Assistant screenshot">
 <img src="policy-total.jpg" width="1160" height="794" alt="Product and policy assistant showing an answer with handbook sources" loading="lazy" decoding="async">
 <span class="expand-hint" aria-hidden="true">⤢</span></button><div class="caption">
 <div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; TF-IDF</div><h3>Product &amp; Policy Assistant</h3><p>Calculate itemised totals with delivery, check cited handbook entries and flag questions that need support.</p>
-<details class="build-note"><summary>Source retrieval</summary><p>The assistant matches a question to handbook passages and cites the relevant entries. It calculates totals from the listed prices and shipping rule. Unclear questions go to support.</p></details>
+<div class="project-proof"><span class="proof-label">Try in the demo</span><strong>Calculate a basket total</strong><span class="proof-result">Answers cite the shop handbook</span></div><details class="build-note"><summary>Source retrieval</summary><p>The assistant matches a question to handbook passages and cites the relevant entries. It calculates totals from the listed prices and shipping rule. Unclear questions go to support.</p></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/assistant.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 </div>
-<p class="lab-note">Python runs in your browser. The first load may take a minute or more. Wait for “Ready” at the top, then try the sample data. <a href="https://rithikjangid.github.io/automation-lab/" target="_blank" rel="noopener">Open the full lab ↗</a></p>
+<div class="lab-callout"><div class="lab-callout-icon" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg></div><div><strong>Explore the interactive automation lab</strong><p>Python runs directly in your browser. Wait for “Ready” on the first visit, then run a sample — no installation needed.</p></div><a class="btn outline" href="https://rithikjangid.github.io/automation-lab/" target="_blank" rel="noopener">Open the lab ↗</a></div>
 </section>
+<section class="focus-section" aria-labelledby="focus-title">
+<div class="wrap section">
+<div class="section-top"><h2 id="focus-title">Engineering focus<span>.</span></h2><p>I care about building software that is useful, understandable and dependable.</p></div>
+<div class="focus-grid">
+<article class="focus-card"><span class="focus-icon" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg></span><h3>Backend systems</h3><p>Design REST APIs with validated inputs, clear responses and reliable data handling.</p><ul><li>Python</li><li>FastAPI</li><li>SQLite</li></ul></article>
+<article class="focus-card"><span class="focus-icon" aria-hidden="true"><svg class="ico"><use href="#i-file"/></svg></span><h3>Explainable automation</h3><p>Use transparent matching rules, source references and human review for uncertain decisions.</p><ul><li>TF-IDF</li><li>scikit-learn</li><li>n8n workflows</li></ul></article>
+<article class="focus-card"><span class="focus-icon" aria-hidden="true"><svg class="ico"><use href="#i-gh"/></svg></span><h3>Testing & delivery</h3><p>Check edge cases, review API responses and run browser tests before publishing updates.</p><ul><li>unittest</li><li>Playwright</li><li>GitHub Actions</li></ul></article>
+</div>
+</div></section>
 <section class="experience" id="experience">
 <div class="wrap section split">
 <div><h2>Experience<span>.</span></h2><p class="section-hint">Two internships in backend and frontend development.</p></div>
 <div class="jobs">
 <article><p class="time">Jun – Jul 2025</p><h3>Python Developer Intern</h3><p class="org">STPI · Software Technology Parks of India</p>
-<p>I optimised Python code for REST APIs, improving data processing throughput by 25%. I also refactored legacy code and added unit tests, helping reduce production bugs by 15%.</p></article>
+<p>Optimised Python code for REST APIs, refactored legacy code and added unit tests.</p><div class="experience-metrics"><div><strong>25%</strong><span>Higher data throughput</span></div><div><strong>15%</strong><span>Fewer production bugs</span></div></div><p class="exp-context">Reported internship improvements.</p></article>
 <article><p class="time">Jul – Aug 2024</p><h3>Frontend Intern</h3><p class="org">Bussibees Ed-tech Pvt. Ltd.</p><p>I built responsive components for an education platform using HTML, CSS and JavaScript.</p></article>
 </div>
 </div></section>
@@ -161,7 +170,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <div><h2>About me<span>.</span></h2><p class="section-hint">Jaipur, India · Class of 2027</p></div>
 <div class="story about-story">
 <p class="about-lead">I study Computer Science and Engineering at Poornima College of Engineering in Jaipur and expect to graduate in 2027.</p>
-<p>I’m interested in the decisions behind automation. When should a system ignore a duplicate order? When should a support request go to a person? I use those questions to design APIs and test edge cases.</p>
+<p>I’m focused on dependable backend systems and explainable automation, with hands-on experience in REST APIs, frontend development and software testing. I enjoy turning business rules into practical, testable applications.</p>
 <ul class="milestones"><li><strong>Top 10</strong>of 128 teams at MUJX 2024</li><li><strong>150+</strong>problems solved on CodeChef</li></ul>
 <a class="about-link" href="Rithik-Jangid-AI-Automation.pdf" download>View my résumé <span aria-hidden="true">↗</span></a>
 </div></section>
