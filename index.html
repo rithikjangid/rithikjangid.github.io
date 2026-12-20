@@ -9,8 +9,8 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="rithik.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="portfolio.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="portfolio.js?v=3" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +48,7 @@
 <p class="available"><span></span>Open to internships</p>
 <h1 id="name">Rithik Jangid<span>.</span></h1>
 <p class="role">AI Automation <span class="and">&amp;</span> Python Development</p>
-<p class="intro-text">Final-year Computer Science student and former Python Developer Intern at STPI. I build reliable REST APIs and practical automation tools, from order verification to source-grounded policy assistants.</p>
+<p class="intro-text">I build practical Python automation and reliable backend APIs, turning everyday business problems into simple, working solutions.</p>
 <div class="hero-actions">
 <a class="btn blue" href="#projects"><svg class="ico"><use href="#i-layers"/></svg>Explore projects</a>
 <a class="btn outline" href="Rithik-Jangid-AI-Automation.pdf" download><svg class="ico"><use href="#i-file"/></svg>Download résumé</a>
@@ -59,7 +59,7 @@
 <a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-li"/></svg>LinkedIn</a>
 </div>
 </div>
-<div class="portrait">
+<button class="portrait" id="portrait-spin" type="button" aria-label="Spin portrait" title="Spin portrait">
 <svg role="img" aria-label="Portrait of Rithik Jangid" viewBox="0 0 560 520" width="560" height="520" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <clipPath id="bust">
@@ -96,7 +96,8 @@
 <circle cx="57" cy="434" r="8.8" fill="#204cff"/>
 <circle cx="501" cy="267" r="5.3" fill="#204cff"/>
 </svg>
-</div>
+<span class="spin-hint" aria-hidden="true">↻</span>
+</button>
 </section>
 <section class="tools" aria-label="Technical skills">
 <ul class="wrap">
@@ -110,50 +111,47 @@
 </section>
 <section id="projects" class="wrap section">
 <div class="section-top"><h2>Featured projects<span>.</span></h2>
-<p>Three live Python applications. Try the real backend, inspect the code, or expand each screenshot.</p></div>
+<p>Three browser-based applications with working Python backends.</p></div>
 <div class="gallery">
 <article><button class="preview" type="button" data-preview="order-verification.png" data-title="Automated Order Verification" aria-haspopup="dialog" aria-label="Expand Automated Order Verification screenshot">
 <img src="order-verification.png" width="1348" height="936" alt="Order verification interface flags a delivery overcharge and shows the JSON result" loading="lazy" decoding="async">
-<span class="preview-indicator" aria-hidden="true">Expand screenshot ↗</span></button><div class="caption">
-<div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; SQLite</div><h3>Automated Order Verification</h3><p>Verify delivery fees, detect duplicate order IDs and handle conflicting orders with manual review.</p>
-<details><summary>How it works</summary><p>A validated webhook checks fees in integer paise and stores decisions in SQLite. Identical retries replay the result and conflicting details are rejected.</p></details><div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/orders.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/automated-order-verification" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+</button><div class="caption">
+<div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; SQLite</div><h3>Automated Order Verification</h3><p>Validate orders, detect duplicates and flag delivery fee discrepancies.</p>
+<div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/orders.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/automated-order-verification" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 <article><button class="preview" type="button" data-preview="customer-enquiry.png" data-title="Customer Enquiry Automation" aria-haspopup="dialog" aria-label="Expand Customer Enquiry Automation screenshot">
 <img src="customer-enquiry.png" width="1348" height="936" alt="Customer enquiry routes a damaged-item request to returns with a draft reply and similarity scores" loading="lazy" decoding="async">
-<span class="preview-indicator" aria-hidden="true">Expand screenshot ↗</span></button><div class="caption">
-<div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; scikit-learn</div><h3>Customer Enquiry Automation</h3><p>Classify messages into sales, delivery or returns, draft replies and flag ambiguous enquiries for human review.</p>
-<details><summary>How it works</summary><p>TF-IDF similarity and topic rules suggest a queue. Clear matches receive a draft that requires approval. Mixed and unclear enquiries are escalated.</p></details><div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/routing.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/customer-enquiry-automation" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+</button><div class="caption">
+<div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; scikit-learn</div><h3>Customer Enquiry Automation</h3><p>Route customer enquiries, draft replies and refer ambiguous requests for human review.</p>
+<div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/routing.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/customer-enquiry-automation" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 <article><button class="preview" type="button" data-preview="product-policy-assistant.png" data-title="Product &amp; Policy Assistant" aria-haspopup="dialog" aria-label="Expand Product &amp; Policy Assistant screenshot">
 <img src="product-policy-assistant.png" width="1348" height="936" alt="Policy assistant answers a scarf-care question and cites handbook source S03" loading="lazy" decoding="async">
-<span class="preview-indicator" aria-hidden="true">Expand screenshot ↗</span></button><div class="caption">
-<div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; TF-IDF</div><h3>Product &amp; Policy Assistant</h3><p>Answer product and policy questions from a sample handbook, with cited sources and a support fallback.</p>
-<details><summary>How it works</summary><p>TF-IDF ranks handbook sections and checks coverage. The assistant returns the original passage and source, or refers unclear questions to support.</p></details><div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/assistant.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+</button><div class="caption">
+<div class="tag">Python &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; TF-IDF</div><h3>Product &amp; Policy Assistant</h3><p>Answer product and policy questions with cited handbook sources.</p>
+<div class="card-actions"><a class="btn blue" href="https://rithik-automation-lab.onrender.com/assistant.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 </div>
-<p class="lab-note">All three demos share one hosted FastAPI service. Use fictional sample data. The free server may take a minute to wake up. <a href="https://rithik-automation-lab.onrender.com/" target="_blank" rel="noopener">Open the full lab ↗</a></p>
+<p class="lab-note">Hosted on Render’s free tier. Please use sample data; a cold start may take a minute. <a href="https://rithik-automation-lab.onrender.com/" target="_blank" rel="noopener">Open the full lab ↗</a></p>
 </section>
 <section class="experience" id="experience">
 <div class="wrap section split">
-<div><h2>Experience<span>.</span></h2><p>Two internships, from web interfaces to backend services.</p></div>
+<div><h2>Experience<span>.</span></h2></div>
 <div class="jobs">
 <article><p class="time">Jun – Jul 2025</p><h3>Python Developer Intern</h3><p class="org">STPI · Software Technology Parks of India</p>
-<p>I optimised Python code behind REST APIs, increasing data throughput by 25%. I also refactored legacy code and added unit tests, helping reduce production bugs by 15%.</p></article>
-<article><p class="time">Jul – Aug 2024</p><h3>Frontend Intern</h3><p class="org">Bussibees Ed-tech Pvt. Ltd.</p><p>I built responsive components for an education platform using HTML, CSS and JavaScript, adapting layouts and interactions for different screen sizes.</p></article>
+<p>Optimised REST APIs, refactored legacy Python code and improved unit test coverage.</p></article>
+<article><p class="time">Jul – Aug 2024</p><h3>Frontend Intern</h3><p class="org">Bussibees Ed-tech Pvt. Ltd.</p><p>Developed responsive components for an education platform using HTML, CSS and JavaScript.</p></article>
 </div>
 </div></section>
-<section class="wrap section split" id="about">
-<div><h2>About me<span>.</span></h2><p>Jaipur, Rajasthan, India</p></div>
-<div class="story">
-<h3>Education</h3><p><strong>B.Tech in Computer Science and Engineering</strong><br>Poornima College of Engineering, Jaipur<br>Expected graduation · July 2027</p>
-<h3>Technical skills</h3><dl class="skills"><dt>Backend</dt><dd>Python, SQL, REST APIs, JSON</dd><dt>Testing</dt><dd>pytest, unit testing, API testing</dd><dt>Web</dt><dd>HTML, CSS, JavaScript</dd><dt>Tools</dt><dd>Git, GitHub, VS Code</dd></dl><h3>Why automation?</h3>
-<p>If an order arrives twice, should it create a second record? If a customer wants to return one item and buy another, who should handle the message?</p>
-<p>I built the demos around these questions. I’m interested in where a simple rule works and where a person needs to make the decision.</p>
-<h3>Highlights</h3>
-<ul><li>Top 10 among 128 teams at the Manipal Hackathon (MUJX 2024)</li><li>College finalist for the Software Excellence Award in Python automation</li><li>Python (Basic) certification from HackerRank</li></ul>
+<section class="wrap section split about-section" id="about">
+<div><h2>About me<span>.</span></h2></div>
+<div class="story about-story">
+<p class="about-lead">I’m a Computer Science and Engineering student at Poornima College of Engineering, Jaipur (2027), with hands-on experience in Python development and web technologies.</p>
+<p>My focus is on backend development, intelligent automation and building dependable, easy-to-use software. I’m looking for internship opportunities where I can contribute to real projects and continue growing as a developer.</p>
+<a class="about-link" href="Rithik-Jangid-AI-Automation.pdf" download>View my résumé <span aria-hidden="true">↗</span></a>
 </div></section>
 </main>
 <footer id="contact">
 <div class="wrap section">
 <h2>Let’s get in touch.</h2>
-<p>I’m open to AI automation and junior Python roles in Jaipur, including internships. I also welcome remote opportunities across India.</p>
+<p>Open to Python development and AI automation internships in Jaipur or remotely.</p>
 <div class="mailbox">
 <a href="mailto:reetikjangid3644@gmail.com">reetikjangid3644@gmail.com</a>
 <button id="copy" aria-label="Copy email address" title="Copy email address"><svg class="ico"><use href="#i-copy"/></svg></button>

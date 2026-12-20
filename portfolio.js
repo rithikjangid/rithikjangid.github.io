@@ -123,3 +123,15 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     }
   });
 }
+
+// Click, tap or use Enter/Space to spin the portrait once.
+const portrait = $('#portrait-spin');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+portrait.onclick = () => {
+  if (reducedMotion.matches || portrait.classList.contains('spinning')) return;
+  portrait.classList.add('spinning');
+};
+portrait.querySelector('svg').addEventListener('animationend', () => {
+  portrait.classList.remove('spinning');
+});
+reducedMotion.addEventListener('change', () => portrait.classList.remove('spinning'));

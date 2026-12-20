@@ -215,3 +215,27 @@ footer{background:#101827}
 @media(max-width:720px){.bar{gap:.55rem!important}.header-actions{margin-left:auto}.talk{margin-left:0}.theme-toggle{min-width:38px;min-height:38px}.hamb{flex:none;margin-right:0}nav{background:var(--surface);border-color:var(--line)}nav a:after{display:none}.hero:before{inset:5% 0;opacity:.7}.hero{padding-top:2.6rem}.hero-actions{flex-wrap:wrap}.gallery{grid-template-columns:1fr;gap:1.25rem}.gallery article{display:flex;gap:0}.gallery .caption{padding:1.25rem}.gallery .preview{aspect-ratio:1.53}.jobs article,.jobs article+article{padding:1.2rem}.mailbox a{overflow-wrap:anywhere}.gallery h3{font-size:1.5rem}.section{padding-block:3.2rem}.back-top{bottom:.8rem;right:.8rem;width:42px;height:42px}}
 @media(max-width:365px){.talk .ico{display:none}.talk{padding:.5rem .72rem}.header-actions{gap:.35rem}.brand img{width:38px}.hero-actions .btn{flex:1 1 145px}.tools ul{gap:1rem .2rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.reveal-ready:not(.revealed){opacity:1;transform:none}.gallery article:hover,.gallery article:focus-within,.portrait:hover{transform:none}}
+
+/* Clean presentation, with a user-controlled portrait spin. */
+.portrait{display:block;padding:0;border:0;background:transparent;color:inherit;cursor:grab;perspective:1050px;border-radius:30px;touch-action:manipulation}
+.portrait:hover{transform:translateY(-3px)}
+.portrait:active{cursor:grabbing}
+.portrait>svg{display:block;transform-origin:center;backface-visibility:visible;will-change:transform}
+.portrait.spinning>svg{animation:portrait-spin 1.15s cubic-bezier(.42,0,.25,1)}
+@keyframes portrait-spin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+.spin-hint{position:absolute;bottom:5%;right:7%;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--blue);box-shadow:var(--shadow);font-size:1.55rem;font-weight:600;transition:background .2s,transform .2s}
+.portrait:hover .spin-hint{background:var(--accent-soft);transform:rotate(35deg)}
+.gallery .preview{cursor:zoom-in}
+.gallery .preview:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
+.gallery .caption{gap:.45rem}
+.gallery .caption p{margin:.25rem 0 1rem}
+.card-actions{margin-top:auto;padding-top:.25rem}
+.section-top{margin-bottom:2rem}
+.about-section{align-items:start}
+.about-story{max-width:44rem}
+.about-story p{font-size:1.08rem;line-height:1.75;margin:0 0 1.05rem}
+.about-story .about-lead{color:var(--ink);font-size:clamp(1.13rem,1.65vw,1.3rem);font-weight:600;line-height:1.6}
+.about-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--blue);font-size:1rem;font-weight:700;border-bottom:1px solid currentColor;padding-bottom:.15rem;margin-top:.4rem}
+.about-link:hover{color:var(--ink)}
+@media(max-width:720px){.spin-hint{width:36px;height:36px;font-size:1.3rem}.about-section{gap:1.1rem}.about-story p{font-size:1.02rem}.section-top{margin-bottom:1.5rem}}
+@media(prefers-reduced-motion:reduce){.portrait:hover,.portrait:hover .spin-hint{transform:none}.portrait.spinning>svg{animation:none!important}.spin-hint{display:none}.portrait{cursor:default}}
