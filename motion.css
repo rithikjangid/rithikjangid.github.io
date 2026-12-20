@@ -311,3 +311,37 @@ footer.motion-outside{animation-play-state:paused}
 }
 @media(hover:none),(pointer:coarse){.work-index-link:hover span{transform:none}}
 @media(prefers-reduced-motion:reduce){.work-index-link:hover span{transform:none}}
+
+/* Direct contact card — clear action, accessible copy, no third-party form. */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.contact-intro h2{font-size:clamp(2.65rem,5.25vw,4.8rem);letter-spacing:-.065em;line-height:1.06;color:#f1f5ff}
+.contact-intro h2 span{color:#91b2ff}
+.contact-intro>p{font-size:clamp(1.05rem,1.45vw,1.22rem);line-height:1.65;margin:1.2rem 0}
+.contact-intro .contact-availability{display:flex;align-items:flex-start;gap:.7rem;font-size:.93rem;color:#bbcce8;margin:1.45rem 0 0}
+.contact-availability span{width:9px;height:9px;background:#6ce6b0;box-shadow:0 0 0 4px #6ce6b01c;border-radius:50%;flex:none;margin-top:.43rem}
+.contact-card{min-width:0;padding:clamp(1.2rem,2.7vw,2.15rem);border:1px solid #405574;border-radius:22px;background:#18263aad;box-shadow:0 16px 44px #080f1d30}
+.contact-card-top{display:flex;align-items:center;gap:.85rem;margin-bottom:1.25rem}
+.contact-card-top>div:last-child{min-width:0}
+.contact-card h3{color:#f2f6ff;font-size:1.4rem;letter-spacing:-.035em}
+.contact-card-top p{font-size:.92rem;line-height:1.5;margin:.45rem 0 0;color:#b9cae4}
+.contact-icon{width:48px;height:48px;border-radius:13px;background:#273c62;color:#b3c8ff;display:grid;place-items:center;flex:none}
+.contact-icon .ico{width:23px;height:23px}
+.contact-address{padding:.85rem .9rem;border:1px solid #3a4d6a;background:#0e1929b5;border-radius:12px;min-width:0}
+.contact-label{display:block;font-size:.76rem;font-weight:700;color:#adbfdb;margin-bottom:.3rem}
+.contact-address .mailbox{gap:.5rem;justify-content:space-between}
+.contact-address .mailbox a{min-width:0;overflow-wrap:anywhere;font-size:clamp(.98rem,1.37vw,1.2rem);line-height:1.5;font-weight:700;color:#edf3ff}
+.contact-address .mailbox a:hover{color:#acc3ff}
+.contact-address .mailbox button{flex:none;margin:0;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#293c59;color:#dbe7ff;padding:.65rem}
+.contact-address .mailbox button:hover{background:#395785}
+.contact-address #copy-status{top:100%;font-size:.8rem;z-index:1;white-space:normal;pointer-events:none}
+.contact-actions{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.7rem;margin-top:1.3rem}
+.contact-actions .btn{min-height:48px;white-space:normal;padding:.7rem .8rem;font-size:.93rem;line-height:1.35}
+.contact-actions .contact-email{background:#b7caff;color:#0f1b35;border-color:#b7caff}
+.contact-actions .contact-email:hover{background:#d1ddff;color:#0f1b35}
+.contact-actions .contact-social{background:transparent;border-color:#526786;color:#e5edff}
+.contact-actions .contact-social:hover{border-color:#acc3ff;background:#263a58;color:white}
+.contact-card .contact-note{font-size:.82rem;color:#b9cae4;margin:.8rem 0 0;line-height:1.5}
+#contact .foot{margin-top:3rem}
+@media(max-width:900px){.contact-grid{gap:2rem}}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:1.4rem}.contact-intro h2{font-size:clamp(2.5rem,10vw,3.6rem)}.contact-intro>p{margin:.85rem 0}.contact-intro .contact-availability{margin:.8rem 0 0}.contact-card{padding:1.1rem;border-radius:18px}.contact-address{padding:.7rem}.contact-actions{gap:.55rem}.contact-actions .btn{font-size:.85rem;padding:.65rem .4rem}.contact-actions .btn .ico{width:1.08rem;height:1.08rem}.contact-card h3{font-size:1.25rem}#contact .foot{margin-top:2.3rem}}
+@media(max-width:360px){.contact-actions{grid-template-columns:minmax(0,1fr)}}

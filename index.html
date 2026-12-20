@@ -19,7 +19,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </script>
 <link rel="stylesheet" href="style.css?v=7">
 <script src="portfolio.js?v=7" defer></script>
-<link rel="stylesheet" href="motion.css?v=5">
+<link rel="stylesheet" href="motion.css?v=6">
 <script src="motion.js?v=5" defer></script>
 </head>
 <body id="home">
@@ -190,14 +190,30 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <a class="about-link" href="Rithik-Jangid-AI-Automation.pdf" download>View my résumé <span aria-hidden="true">↗</span></a>
 </div></section>
 </main>
-<footer id="contact">
+<footer id="contact" aria-labelledby="contact-title">
 <div class="wrap section">
-<h2>Let’s get in touch.</h2>
-<p>I’m looking for a Python backend or AI automation internship in Jaipur or with a remote team in India.</p>
+<div class="contact-grid">
+<div class="contact-intro">
+<h2 id="contact-title">Let’s connect<span>.</span></h2>
+<p>Interested in working together or discussing an internship? I’d love to hear from you.</p>
+<p class="contact-availability"><span aria-hidden="true"></span>Open to Python backend and AI automation opportunities in Jaipur or remotely.</p>
+</div>
+<div class="contact-card">
+<div class="contact-card-top"><div class="contact-icon" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></div><div><h3>Email me directly</h3><p>For interviews, opportunities and project questions.</p></div></div>
+<div class="contact-address">
+<span class="contact-label">Email address</span>
 <div class="mailbox">
 <a href="mailto:reetikjangid3644@gmail.com">reetikjangid3644@gmail.com</a>
 <button id="copy" aria-label="Copy email address" title="Copy email address"><svg class="ico"><use href="#i-copy"/></svg></button>
 <span role="status" id="copy-status"></span></div>
+</div>
+<div class="contact-actions">
+<a class="btn contact-email" href="mailto:reetikjangid3644@gmail.com?subject=Portfolio%20enquiry%20-%20Rithik%20Jangid"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Send an email <span aria-hidden="true">↗</span></a>
+<a class="btn contact-social" href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-li"/></svg>LinkedIn</a>
+</div>
+<p class="contact-note">Opens your email app with my address already filled in.</p>
+</div>
+</div>
 <div class="foot"><span>© 2026 Rithik Jangid</span>
 <a href="https://github.com/rithikjangid" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener">LinkedIn</a><a href="Rithik-Jangid-AI-Automation.pdf" download>Résumé</a>
 </div></div>
