@@ -302,3 +302,15 @@ footer{background:#101827}
   100%{transform:translateZ(0) rotateX(0) rotateY(360deg) rotateZ(0)}
 }
 @media(prefers-reduced-motion:reduce){.portrait-tilt{transform:none;transition:none}.portrait.spinning .portrait-turn{animation:none!important}}
+
+
+/* Independent, restrained orbital motion around the two-sided portrait. */
+.orbit-layer{transform:translateZ(12px);backface-visibility:visible}
+.orbit-track{stroke:var(--blue);opacity:.27}
+.orbit-arc{stroke:var(--blue);opacity:.92}
+.orbit-secondary{opacity:.45}
+.orbit-dot{fill:var(--blue)}
+.portrait-orbit{transform-box:view-box;transform-origin:282px 279px;animation:orbit-turn 18s linear infinite}
+@keyframes orbit-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.portrait .spin-hint{display:none!important}
+@media(prefers-reduced-motion:reduce){.portrait-orbit{animation:none!important}}
