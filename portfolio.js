@@ -161,3 +161,32 @@ if ('IntersectionObserver' in window) {
   portraitVisible = true;
   scheduleSpin(1800);
 }
+
+// Load captures made by automation-lab CI. Keep the local image until the
+// replacement is decoded, so a cold CDN or failed build leaves a usable card.
+async function refreshProjectPreviews() {
+  const root = 'https://raw.githubusercontent.com/rithikjangid/automation-lab/portfolio-previews/captures/';
+  const manifest = fetch(root + 'summaries.json')
+    .then(res => res.ok ? res.json() : {}).catch(() => ({}));
+  for (const button of document.querySelectorAll('[data-preview]')) {
+    const card = button.closest('article');
+    const link = card.querySelector('a[href*="/automation-lab/"]');
+    const match = link && new URL(link.href).pathname.match(/\/([\w-]+)\.html$/);
+    if (!match) continue;
+    const key = match[1];
+    const next = new Image();
+    next.onload = async () => {
+      const image = button.querySelector('img');
+      image.width = next.naturalWidth;
+      image.height = next.naturalHeight;
+      image.src = button.dataset.preview = next.src;
+      const summary = (await manifest)?.[key];
+      if (typeof summary === 'string' && summary.trim()) {
+        card.querySelector('.caption p').textContent = summary;
+      }
+    };
+    next.src = root + key + '.jpg';
+  }
+}
+refreshProjectPreviews();
+
