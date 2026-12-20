@@ -64,6 +64,8 @@ function applyTheme(next) {
   try { localStorage.setItem('rj-portfolio-theme', next); } catch {}
 }
 applyTheme(theme);
+// Enable color transitions only after the initial theme has been painted.
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('theme-ready')));
 themeButton.onclick = () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
 // Actual screenshot previews; native dialog manages keyboard focus and Escape.

@@ -22,6 +22,14 @@
     }
   }
 
+  // Only run continuous decorative animation when its section is visible.
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => target.classList.toggle('motion-outside', !isIntersecting));
+    }, {rootMargin: '80px 0px'});
+    document.querySelectorAll('.hero, .tools, footer').forEach(el => visibility.observe(el));
+  }
+
   // Ease the pointer highlight to its target and stop work when settled.
   for (const el of document.querySelectorAll('.hero, .gallery article')) {
     const baseX = el.matches('.hero') ? 77 : 50;
