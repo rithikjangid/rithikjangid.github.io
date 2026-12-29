@@ -51,6 +51,8 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <script src="portfolio-assistant-ui.js?v=1" defer></script>
 <link rel="stylesheet" href="personal-enhancements.css?v=1">
 <script src="personal-enhancements.js?v=1" defer></script>
+<link rel="stylesheet" href="creative-details.css?v=2">
+<script src="creative-details.js?v=2" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -103,6 +105,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </div>
 <button class="portrait" id="portrait-spin" type="button" aria-label="Spin portrait">
 <span class="rj-portrait-halo" aria-hidden="true"></span>
+<svg class="rj-constellation" aria-hidden="true" viewBox="0 0 560 520"><g class="rj-stars-lines" fill="none" stroke="currentColor" stroke-width="1"><path d="M36 112 68 72 144 34 225 50 280 15 370 39 450 57 506 116 540 190M35 335 24 397 93 460 157 484 230 503M390 480 457 461 530 418 539 350"/><path d="M68 72 32 195M144 34 190 12M450 57 530 44 506 116M93 460 45 493 24 397M457 461 503 496 530 418"/></g><g fill="currentColor" class="rj-stars-points"><circle cx="36" cy="112" r="2.5"/><circle cx="68" cy="72" r="3"/><circle cx="144" cy="34" r="2"/><circle cx="225" cy="50" r="2.5"/><circle cx="280" cy="15" r="2"/><circle cx="370" cy="39" r="2.7"/><circle cx="450" cy="57" r="3"/><circle cx="506" cy="116" r="2.5"/><circle cx="540" cy="190" r="2"/><circle cx="32" cy="195" r="2"/><circle cx="35" cy="335" r="2"/><circle cx="24" cy="397" r="3"/><circle cx="93" cy="460" r="3"/><circle cx="157" cy="484" r="2"/><circle cx="230" cy="503" r="2.5"/><circle cx="390" cy="480" r="2"/><circle cx="457" cy="461" r="3"/><circle cx="530" cy="418" r="2.5"/><circle cx="539" cy="350" r="2"/><circle cx="530" cy="44" r="2"/><circle cx="45" cy="493" r="2"/><circle cx="503" cy="496" r="2"/></g></svg>
 <span class="portrait-tilt"><span class="portrait-turn"><span class="portrait-back" aria-hidden="true">RJ<span>.</span></span>
 <svg class="portrait-front" role="img" aria-label="Portrait of Rithik Jangid" viewBox="0 0 560 520" width="560" height="520" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -247,6 +250,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </div>
 </div>
 <div class="foot"><span>© 2026 Rithik Jangid</span>
+<div class="rj-footer-tools"><div class="rj-jaipur-time" title="Current time in Jaipur, India"><span aria-hidden="true" class="rj-clock-dot"></span><span>Jaipur · <time id="rj-jaipur-clock">IST</time></span></div></div>
 <a href="https://github.com/rithikjangid" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener">LinkedIn</a><a href="Rithik-Jangid-AI-Automation.pdf" download>Résumé</a>
 </div></div>
 </footer>
@@ -265,6 +269,14 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <dialog id="rj-engineering-dialog" class="rj-eng-dialog" aria-labelledby="rj-eng-title">
 <div class="rj-eng-shell"><div class="rj-eng-header"><h2 id="rj-eng-title">Engineering tools</h2><button type="button" class="rj-eng-close" aria-label="Close engineering tools">×</button></div>
 <div class="rj-eng-tabs" role="group" aria-label="Choose engineering tool"></div><div id="rj-eng-content"></div></div>
+</dialog>
+<dialog id="rj-easter-egg" aria-labelledby="rj-easter-title">
+<div class="rj-easter-shell">
+<span class="rj-easter-mark" aria-hidden="true">✦</span>
+<h2 id="rj-easter-title">You found a secret!</h2>
+<p>Curiosity is a developer superpower. Thanks for exploring my portfolio.</p>
+<button type="button" class="rj-easter-close">Back to portfolio</button>
+</div>
 </dialog>
 <aside class="rj-social-dock" aria-label="Quick contact">
   <button type="button" class="rj-dock-toggle" aria-label="Show social links" aria-expanded="false" aria-controls="rj-dock-links"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>

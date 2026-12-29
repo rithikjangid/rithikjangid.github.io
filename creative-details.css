@@ -1,0 +1,22 @@
+/* Optional creative details — no changes to existing sections or layout. */
+.rj-constellation{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:var(--blue);opacity:.3;transform:translate(var(--rj-halo-x,0px),var(--rj-halo-y,0px));transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.rj-stars-lines{opacity:.48;transition:opacity .4s}
+.rj-stars-points{opacity:.85}
+.portrait:hover .rj-constellation{opacity:.62}
+.portrait:hover .rj-stars-lines{opacity:.8}
+:root[data-theme=dark] .rj-constellation{opacity:.39}
+:root[data-theme=dark] .portrait:hover .rj-constellation{opacity:.68}
+.rj-footer-tools{display:flex;align-items:center;gap:12px;flex:none}
+.rj-jaipur-time{display:flex;gap:7px;align-items:center;font-size:.78rem;color:#c0c6d8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.foot .rj-jaipur-time span{margin:0;color:inherit}
+.rj-clock-dot{width:6px;height:6px;background:#85a5ff;border-radius:50%}
+#rj-easter-egg{border:1px solid var(--line);padding:0;width:min(390px,calc(100vw - 32px));margin:auto;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 24px 80px #060c1e55}
+#rj-easter-egg::backdrop{background:#09101d60;backdrop-filter:blur(3px)}
+.rj-easter-shell{text-align:center;padding:30px}
+.rj-easter-mark{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--accent-soft);color:var(--blue);font-size:32px;margin-bottom:15px}
+.rj-easter-shell h2{font-size:1.55rem;margin:0 0 8px;color:var(--ink);line-height:1.2}
+.rj-easter-shell p{font-size:.95rem;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.rj-easter-close{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 17px;font:inherit;font-weight:700;cursor:pointer}
+:root[data-theme=dark] .rj-easter-close{color:#101827}
+@media(max-width:720px){.foot{flex-wrap:wrap;gap:.85rem 1rem}.rj-footer-tools{order:1;flex-basis:100%;justify-content:flex-start}.rj-constellation{opacity:.24}}
+@media(prefers-reduced-motion:reduce){.rj-constellation{transition:none;transform:none}.rj-stars-lines{transition:none}}
