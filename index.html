@@ -24,6 +24,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://rithikjangid.github.io/#rithik","name":"Rithik Jangid","url":"https://rithikjangid.github.io/","image":"https://rithikjangid.github.io/rithik.jpg","description":"Computer Science and Engineering student focused on Python backend development and AI automation. Former Python Developer Intern at STPI.","knowsAbout":["Python","SQL","REST APIs","FastAPI","AI automation","Git","Software testing"],"sameAs":["https://github.com/rithikjangid","https://www.linkedin.com/in/rithik-jangid-818208291/"],"affiliation":{"@type":"CollegeOrUniversity","name":"Poornima College of Engineering"}},{"@type":"WebSite","name":"Rithik Jangid Portfolio","url":"https://rithikjangid.github.io/","publisher":{"@id":"https://rithikjangid.github.io/#rithik"}}]}</script>
 <link rel="stylesheet" href="portfolio-extras.css?v=1">
 <script src="portfolio-extras.js?v=1" defer></script>
+<link rel="stylesheet" href="engineering-tools.css?v=1">
+<script src="engineering-tools.js?v=1" defer></script>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="rithik.jpg" as="image">
@@ -188,7 +190,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </dl></details>
 <div class="card-actions"><a class="btn blue" href="https://rithikjangid.github.io/automation-lab/assistant.html" target="_blank" rel="noopener">Live demo ↗</a><a class="btn outline" href="https://github.com/rithikjangid/product-policy-assistant" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
 </div>
-<div class="lab-callout"><div class="lab-callout-icon" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg></div><div><strong>Explore the interactive automation lab</strong><p>Browser form → Python API in a Pyodide worker → auditable result. Wait for “Ready” on the first visit; no local installation is needed.</p></div><a class="btn outline" href="https://rithikjangid.github.io/automation-lab/" target="_blank" rel="noopener">Open the lab ↗</a></div>
+<div class="lab-callout"><div class="lab-callout-icon" aria-hidden="true"><svg class="ico"><use href="#i-layers"/></svg></div><div><strong>Explore the interactive automation lab</strong><p>Browser form → Python API in a Pyodide worker → auditable result. Wait for “Ready” on the first visit; no local installation is needed.</p><button type="button" id="rj-engineering-open" class="rj-eng-link" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Explore engineering tools</button></div><a class="btn outline" href="https://rithikjangid.github.io/automation-lab/" target="_blank" rel="noopener">Open the lab ↗</a></div>
 </section>
 <section class="focus-section" id="skills" aria-labelledby="focus-title">
 <div class="wrap section">
@@ -256,6 +258,10 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <div class="rj-extras-header"><h2 id="rj-extras-title"></h2><button class="rj-extras-close" type="button" aria-label="Close details">×</button></div>
 <div id="rj-extras-content"></div>
 </div>
+</dialog>
+<dialog id="rj-engineering-dialog" class="rj-eng-dialog" aria-labelledby="rj-eng-title">
+<div class="rj-eng-shell"><div class="rj-eng-header"><h2 id="rj-eng-title">Engineering tools</h2><button type="button" class="rj-eng-close" aria-label="Close engineering tools">×</button></div>
+<div class="rj-eng-tabs" role="group" aria-label="Choose engineering tool"></div><div id="rj-eng-content"></div></div>
 </dialog>
 <button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <button id="rj-assistant-toggle" type="button" aria-expanded="false" aria-controls="rj-assistant-panel" aria-label="Ask Rithik’s assistant" title="AI Assistant"><svg class="rj-chat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-8.5 8.2 9 9 0 0 1-3-.5l-4.5 1.5 1.4-4.1a8 8 0 1 1 14.6-5.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.8 7.2l1.3 3.1 3.2 1.2-3.2 1.3-1.3 3.1-1.2-3.1-3.2-1.3 3.2-1.2 1.2-3.1Z" fill="currentColor"/><path d="m19 2 .7 1.8 1.8.7-1.8.7L19 7l-.7-1.8-1.8-.7 1.8-.7L19 2Z" fill="currentColor"/></svg><span class="rj-assistant-label">AI Assistant</span></button>
