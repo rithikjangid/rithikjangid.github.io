@@ -53,6 +53,8 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <script src="personal-enhancements.js?v=1" defer></script>
 <link rel="stylesheet" href="creative-details.css?v=2">
 <script src="creative-details.js?v=2" defer></script>
+<link rel="stylesheet" href="polished-interactions.css?v=1">
+<script src="polished-interactions.js?v=1" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -252,7 +254,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <div class="foot"><span>© 2026 Rithik Jangid</span>
 <div class="rj-footer-tools"><div class="rj-jaipur-time" title="Current time in Jaipur, India"><span aria-hidden="true" class="rj-clock-dot"></span><span>Jaipur · <time id="rj-jaipur-clock">IST</time></span></div></div>
 <a href="https://github.com/rithikjangid" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener">LinkedIn</a><a href="Rithik-Jangid-AI-Automation.pdf" download>Résumé</a>
-</div></div>
+</div><p class="rj-thanks"><span aria-hidden="true">✦</span> Thanks for taking the time to explore my portfolio.</p></div>
 </footer>
 <dialog class="preview-dialog" id="project-preview" aria-labelledby="preview-title">
 <div class="preview-shell">
@@ -278,12 +280,22 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <button type="button" class="rj-easter-close">Back to portfolio</button>
 </div>
 </dialog>
+<div class="rj-scroll-glow" aria-hidden="true"></div>
+<dialog id="rj-share-dialog" aria-labelledby="rj-share-title">
+<div class="rj-share-shell"><div class="rj-share-head"><h2 id="rj-share-title">Share my portfolio</h2><button type="button" class="rj-share-close" aria-label="Close share panel">×</button></div>
+<label for="rj-share-section">Choose a section</label>
+<select id="rj-share-section"><option value="">Full portfolio</option><option value="#skills">Skills</option><option value="#experience">Experience</option><option value="#about">About me</option><option value="#contact">Contact</option><option value="#projects">Projects</option></select>
+<label for="rj-share-url">Link</label><input id="rj-share-url" readonly value="https://rithikjangid.github.io/">
+<div class="rj-share-actions"><button type="button" id="rj-share-copy">Copy link</button><button type="button" id="rj-native-share" hidden>Share…</button></div>
+<p id="rj-share-status" role="status"></p></div>
+</dialog>
 <aside class="rj-social-dock" aria-label="Quick contact">
   <button type="button" class="rj-dock-toggle" aria-label="Show social links" aria-expanded="false" aria-controls="rj-dock-links"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
   <div id="rj-dock-links" class="rj-dock-links">
     <a href="https://github.com/rithikjangid" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg><span aria-hidden="true">GitHub</span></a>
     <a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-li"/></svg><span aria-hidden="true">LinkedIn</span></a>
     <a href="mailto:reetikjangid3644@gmail.com" aria-label="Email Rithik"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span aria-hidden="true">Email</span></a>
+    <button type="button" id="rj-share-open" aria-label="Share portfolio" aria-haspopup="dialog" title="Share portfolio"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
   </div>
 </aside>
 <button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
