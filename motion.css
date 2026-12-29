@@ -345,3 +345,14 @@ footer.motion-outside{animation-play-state:paused}
 @media(max-width:900px){.contact-grid{gap:2rem}}
 @media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:1.4rem}.contact-intro h2{font-size:clamp(2.5rem,10vw,3.6rem)}.contact-intro>p{margin:.85rem 0}.contact-intro .contact-availability{margin:.8rem 0 0}.contact-card{padding:1.1rem;border-radius:18px}.contact-address{padding:.7rem}.contact-actions{gap:.55rem}.contact-actions .btn{font-size:.85rem;padding:.65rem .4rem}.contact-actions .btn .ico{width:1.08rem;height:1.08rem}.contact-card h3{font-size:1.25rem}#contact .foot{margin-top:2.3rem}}
 @media(max-width:360px){.contact-actions{grid-template-columns:minmax(0,1fr)}}
+
+/* Equal-width project cards on desktop; keep original tablet/mobile layout. */
+@media(min-width:901px){
+  #projects .case-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,1.5vw,1.3rem)}
+  #projects .case-grid article{grid-column:auto;display:flex;flex-direction:column;min-width:0}
+  #projects .case-grid .preview{display:block;aspect-ratio:1.85;height:auto;min-height:0;padding:12px 12px 0;border-right:0;border-bottom:1px solid var(--line)}
+  #projects .case-grid .preview img{height:100%;width:100%;object-fit:cover;object-position:top;border-radius:9px 9px 0 0;box-shadow:0 4px 14px #0b1e4120}
+  #projects .case-grid .caption{padding:clamp(1rem,1.35vw,1.35rem)}
+  #projects .case-grid .caption h3{font-size:clamp(1.3rem,1.65vw,1.65rem)}
+  #projects .case-grid .card-actions a{min-width:0;padding:.7rem .4rem;text-align:center;white-space:normal}
+}
