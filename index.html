@@ -49,6 +49,8 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </style>
 <script src="portfolio-assistant.js?v=1" defer></script>
 <script src="portfolio-assistant-ui.js?v=1" defer></script>
+<link rel="stylesheet" href="personal-enhancements.css?v=1">
+<script src="personal-enhancements.js?v=1" defer></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -100,6 +102,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 </div>
 </div>
 <button class="portrait" id="portrait-spin" type="button" aria-label="Spin portrait">
+<span class="rj-portrait-halo" aria-hidden="true"></span>
 <span class="portrait-tilt"><span class="portrait-turn"><span class="portrait-back" aria-hidden="true">RJ<span>.</span></span>
 <svg class="portrait-front" role="img" aria-label="Portrait of Rithik Jangid" viewBox="0 0 560 520" width="560" height="520" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -263,6 +266,14 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
 <div class="rj-eng-shell"><div class="rj-eng-header"><h2 id="rj-eng-title">Engineering tools</h2><button type="button" class="rj-eng-close" aria-label="Close engineering tools">×</button></div>
 <div class="rj-eng-tabs" role="group" aria-label="Choose engineering tool"></div><div id="rj-eng-content"></div></div>
 </dialog>
+<aside class="rj-social-dock" aria-label="Quick contact">
+  <button type="button" class="rj-dock-toggle" aria-label="Show social links" aria-expanded="false" aria-controls="rj-dock-links"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg></button>
+  <div id="rj-dock-links" class="rj-dock-links">
+    <a href="https://github.com/rithikjangid" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg><span aria-hidden="true">GitHub</span></a>
+    <a href="https://www.linkedin.com/in/rithik-jangid-818208291/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-li"/></svg><span aria-hidden="true">LinkedIn</span></a>
+    <a href="mailto:reetikjangid3644@gmail.com" aria-label="Email Rithik"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span aria-hidden="true">Email</span></a>
+  </div>
+</aside>
 <button class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
 <button id="rj-assistant-toggle" type="button" aria-expanded="false" aria-controls="rj-assistant-panel" aria-label="Ask Rithik’s assistant" title="AI Assistant"><svg class="rj-chat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-8.5 8.2 9 9 0 0 1-3-.5l-4.5 1.5 1.4-4.1a8 8 0 1 1 14.6-5.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.8 7.2l1.3 3.1 3.2 1.2-3.2 1.3-1.3 3.1-1.2-3.1-3.2-1.3 3.2-1.2 1.2-3.1Z" fill="currentColor"/><path d="m19 2 .7 1.8 1.8.7-1.8.7L19 7l-.7-1.8-1.8-.7 1.8-.7L19 2Z" fill="currentColor"/></svg><span class="rj-assistant-label">AI Assistant</span></button>
 <aside id="rj-assistant-panel" hidden aria-label="Portfolio assistant">
