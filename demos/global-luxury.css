@@ -1,0 +1,100 @@
+/* Premium editions — scoped to international product demos. */
+body[data-project=workflow],body[data-project=saas],body[data-project=documents],body[data-project=logistics]{--bg:#f1f3f6;--surface:#fff;--ink:#182035;--muted:#697287;--line:#e2e6ed;font-size:14px}
+body[data-project=workflow]{--accent:#7956c7;--side:#1c192a}
+body[data-project=saas]{--accent:#315adb;--side:#131c32}
+body[data-project=documents]{--accent:#0c7664;--side:#122c27}
+body[data-project=logistics]{--accent:#08798d;--side:#111f2c}
+body[data-project].dark{--bg:#101723;--surface:#1b2331;--ink:#eef2f9;--muted:#a6b0c2;--line:#354052}
+.shell{grid-template-columns:225px minmax(0,1fr)}
+.sidebar{background:linear-gradient(160deg,var(--side),#111522);padding:29px 17px;gap:40px}
+.sidebar .logo b{box-shadow:0 8px 20px #0004;border:1px solid #ffffff26;border-radius:11px}
+.side-links a{padding:13px 11px;margin:4px 0;transition:background .2s;color:#bcc3d2}
+.side-links a i{font-size:16px;font-style:normal;width:20px;text-align:center}
+.topbar{background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(15px);min-height:70px;padding-left:32px}
+.workspace{padding-top:34px}
+.pagehead{margin-bottom:27px}
+.pagehead h1{font-size:clamp(29px,3.1vw,43px);letter-spacing:-1.9px}
+.pagehead .eyebrow{color:var(--accent);margin-bottom:8px}
+.card{border-radius:15px;box-shadow:0 5px 18px #181f3408}
+.btn{border-radius:8px;padding:11px 15px;font-size:12px}
+.btn.primary{box-shadow:0 5px 15px color-mix(in srgb,var(--accent) 24%,transparent)}
+.kpi{min-height:144px;padding:22px 18px}
+.kpi strong{font-size:clamp(25px,2.7vw,36px)}
+.kpi .trend{color:#078767}
+.kpi .spark{opacity:.75;right:17px}
+.kpi .spark i{width:5px}
+th{letter-spacing:1.05px}td{padding-top:15px;padding-bottom:15px}
+input,select,textarea{border-radius:8px}
+body[data-project=workflow] .banner{min-height:79px;padding:15px 18px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 11%,var(--surface)),var(--surface))}
+body[data-project=workflow] .canvas{min-height:307px;padding:38px 16px;background-image:radial-gradient(color-mix(in srgb,var(--accent) 24%,var(--line)) 1px,transparent 1px);background-color:color-mix(in srgb,var(--accent) 3%,var(--surface));background-size:20px 20px}
+body[data-project=workflow] .flow{width:max-content;min-width:100%;flex-wrap:nowrap}
+body[data-project=workflow] .node{width:125px;flex:0 0 125px;min-height:134px;box-shadow:0 8px 30px #23154c12;padding:12px;overflow-wrap:anywhere}
+body[data-project=workflow] .node strong{font-size:12px}
+body[data-project=workflow] .node small{font-size:10px;line-height:1.4}
+body[data-project=workflow] .connector{width:18px;flex:0 0 18px}
+.execution-summary{padding:13px 16px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid var(--line);border-radius:10px;margin-bottom:13px;font-weight:700;color:var(--accent);font-size:12px}
+body[data-project=saas] .forecast{background:linear-gradient(136deg,#172039,#294ca9);box-shadow:0 8px 24px #233c9c24}
+body[data-project=saas] .chart{height:260px}
+.scenario-planner{margin-top:18px;padding:24px}
+.scenario-planner h2{margin-top:5px}
+.scenario-grid{display:grid;grid-template-columns:1fr 2fr;gap:26px;padding-top:22px}
+.scenario-controls{display:grid;gap:18px;align-content:start;padding:18px;background:var(--bg);border-radius:11px}
+.scenario-controls label{grid-template-columns:1fr auto}
+.scenario-controls input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.scenario-controls b{color:var(--accent)}
+.scenario-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.scenario-metrics div{padding:8px 0}
+.scenario-metrics span,.shipment-details span{display:block;color:var(--muted);font-size:11px}
+.scenario-metrics strong{font-size:clamp(17px,2.4vw,27px);display:block;letter-spacing:-.7px;margin-top:5px}
+.scenario-bars{height:110px;display:flex;align-items:end;gap:clamp(3px,1vw,10px);border-bottom:1px solid var(--line);padding:12px 2px 0}
+.scenario-bars div{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#7194ff,#315adb);transition:height .3s}
+.invoice-sheet{font-size:12px;min-height:530px;padding:clamp(16px,2.4vw,32px);border-top:5px solid #186c5d}
+.invoice-top{display:flex;align-items:center;gap:10px;padding-bottom:22px;border-bottom:1px solid #d7e4de}
+.invoice-logo{background:#164b3c;color:white;display:grid;place-items:center;width:40px;height:40px;font-size:24px;border-radius:5px;font-family:Georgia,serif;flex:none}
+.invoice-top h3{font-size:15px}.invoice-id{margin-left:auto;text-align:right;color:#276552}
+.invoice-id h2{font-size:29px;letter-spacing:2px;font-weight:400}
+.invoice-address{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:24px 0 30px}
+.invoice-address small{font-size:9px;letter-spacing:1px;color:#799488;display:block;margin:8px 0 3px}
+.invoice-address strong{display:block;font-weight:700;color:#273f33}
+.invoice-line-head,.invoice-item,.invoice-totals>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.invoice-line-head{background:#eaf4ed;color:#295341;padding:10px;font-weight:700}
+.invoice-item{padding:12px 10px;border-bottom:1px solid #e5eee8}
+.invoice-totals{margin:22px 0 0 auto;max-width:240px}
+.invoice-totals>div{padding:9px 4px;border-bottom:1px solid #e5eee8}
+.invoice-total{color:#135341;font-size:16px;font-weight:700}
+.invoice-footer{color:#8d9d94;margin-top:35px;border-top:1px solid #dce8df;padding-top:10px;font-size:10px}
+[data-evidence].highlight{outline:2px solid #7fd7b2;background:#d8fae7;outline-offset:3px;border-radius:3px}
+body[data-project=documents] .queue button{flex:1;border-radius:8px;padding:15px}
+body[data-project=documents] .paper-bg{padding:clamp(10px,2vw,24px)}
+body[data-project=realty]{--accent:#8a6940;--bg:#f5f2eb;--surface:#fdfbf6;--ink:#232820;--muted:#6f7166;--line:#ded8cd}
+body[data-project=realty] .site-nav{background:#242d28;color:#f5f1e8;border-bottom:1px solid #796c5366}
+body[data-project=realty] .site-nav .btn{background:#323b34;color:#f5f1e8;border-color:#6b6b5c}
+body[data-project=realty] .hero-real{height:min(750px,81vh);background-size:200% 200%}
+body[data-project=realty] .hero-real:before{background:linear-gradient(90deg,#111c18a9,transparent 85%),linear-gradient(0deg,#111a18c0,transparent 55%)}
+body[data-project=realty] .property-img{aspect-ratio:2/1}
+body[data-project=realty] .listing{border-radius:3px;box-shadow:0 14px 30px #282a2010}
+body[data-project=realty] .property-info{padding:24px}
+body[data-project=realty] .property-info h2{font-size:29px;letter-spacing:-.5px;margin:8px 0}
+body[data-project=realty] .filterbar{border-radius:4px}
+body[data-project=realty] .photo-open{position:absolute;bottom:13px;left:13px;border:1px solid #ffffff88;color:#fff;background:#141a19a8;backdrop-filter:blur(9px);padding:8px 12px;border-radius:3px;font-size:11px}
+body[data-project=realty] .gallery-photo{aspect-ratio:2/1;border-radius:3px}
+body[data-project=realty] .real-finance{background:#e8e3d5;border:1px solid #d6cbb7;border-radius:4px}
+body[data-project=logistics] .route-map{background:radial-gradient(ellipse at 60% 40%,#204d5d,#102431 77%);box-shadow:0 15px 30px #0e28382b}
+body[data-project=logistics] .map-canvas{height:290px}
+.logistics-events{margin-top:18px;padding:23px}
+.logistics-events h2{margin-top:5px}
+.shipment-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:15px 0;margin-top:12px}
+.shipment-details>div{background:var(--bg);padding:15px;border-radius:8px}
+.shipment-details strong{font-size:17px;display:block;margin-top:6px}
+.event-list{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:15px}
+.event-item{display:flex;gap:12px;align-items:center;background:var(--bg);padding:12px;border-radius:8px}
+body:has(.collection){--bg:#101317;--surface:#1a1e24;--line:#343a40;--accent:#a58b5e;--muted:#adb2bb}
+body:has(.collection) .site-nav{background:#101317ec}
+body:has(.collection) .navbrand span{background:#82704f;border-radius:2px}
+body:has(.collection) .intro h1 span{color:#c5b490}
+body:has(.collection) .intro .eyebrow,body:has(.collection) .category{color:#c5b490}
+body:has(.collection) .tile{border-radius:9px}
+body:has(.collection) .tile:hover{border-color:#c5b490}
+.luxury-car-preview{background:url('luxury-porsche.webp') 0 0/200% 200% no-repeat}
+@media(max-width:960px){.shell{grid-template-columns:175px minmax(0,1fr)}.sidebar{padding:22px 10px}.topbar{padding-left:16px}.scenario-grid{grid-template-columns:1fr}.scenario-planner .between,.logistics-events .between{flex-wrap:wrap}.kpi{min-height:125px}}
+@media(max-width:660px){.shell{display:block}.sidebar{padding:13px 10px}.side-links a{padding:8px;margin:0}.workspace{padding:22px 12px}.pagehead h1{font-size:29px}.kpi{padding:13px;min-height:110px}.kpi strong{font-size:24px}.pagehead .row{gap:6px}.card{padding:14px}.scenario-planner,.logistics-events{padding:16px}.scenario-grid{gap:14px}.scenario-metrics strong{font-size:19px}.shipment-details{grid-template-columns:repeat(2,minmax(0,1fr))}.invoice-top h3{font-size:12px}.invoice-id h2{font-size:20px}.invoice-logo{width:30px;height:30px;font-size:18px}.invoice-sheet{min-height:470px}.invoice-address{gap:8px}body[data-project=workflow] .banner{align-items:start;flex-wrap:wrap}body[data-project=workflow] .canvas{padding:23px 12px}body[data-project=workflow] .flow{width:100%;min-width:0;flex-wrap:nowrap}body[data-project=workflow] .node{width:100%;max-width:235px;min-height:93px;flex:auto}body[data-project=workflow] .connector{width:2px;height:20px;flex:0 0 20px}body[data-project=realty] .hero-real{height:58vh;min-height:415px}body[data-project=realty] .property-info{padding:17px}body[data-project=realty] .property-info h2{font-size:25px}}
