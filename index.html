@@ -307,4 +307,46 @@ try { document.documentElement.dataset.theme = localStorage.getItem('rj-portfoli
   <div class="rj-chat-chips" id="rj-assistant-chips"></div>
   <form id="rj-assistant-form"><input id="rj-assistant-input" aria-label="Your message" placeholder="Ask about Rithik’s work…" maxlength="1500" autocomplete="off"><button type="submit" aria-label="Send message">Send</button></form>
 </aside>
+<!-- Scroll-linked 3D parallax: decorative, dependency-free -->
+<script id="rj-parallax-script">
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || document.getElementById('rj-3d-parallax')) return;
+  const canvas = document.createElement('canvas');
+  canvas.id = 'rj-3d-parallax';
+  canvas.setAttribute('aria-hidden', 'true');
+  Object.assign(canvas.style, {position:'fixed',inset:'0',width:'100%',height:'100%',zIndex:'2',pointerEvents:'none'});
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  document.body.append(canvas);
+  let dw=0, dh=0, dpr=1, last=0, lastY=scrollY, velocity=0;
+  function resize(){dw=innerWidth;dh=innerHeight;dpr=Math.min(2,devicePixelRatio||1);canvas.width=dw*dpr;canvas.height=dh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  resize(); addEventListener('resize',resize,{passive:true});
+  const shapes=Array.from({length:22},(_,i)=>({side:i%2,seed:(i*37%101)/101,z:i%3,phase:i*.69,size:[5,9,17,25,34][i%5],type:i%4}));
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  function draw(now){
+    requestAnimationFrame(draw);
+    if(document.hidden || now-last<32) return;
+    if(reduce.matches || root.dataset.motion==='off'){canvas.hidden=true;return;}
+    canvas.hidden=false;last=now;
+    const y=scrollY,p=clamp(y/Math.max(1,root.scrollHeight-innerHeight),0,1);
+    velocity=velocity*.86+(y-lastY)*.14;lastY=y;
+    ctx.clearRect(0,0,dw,dh);
+    const dark=root.dataset.theme==='dark',t=now/1000,gutter=Math.min(90,Math.max(19,dw*.064)),boost=clamp(velocity/18,-1,1);
+    for(const a of shapes){
+      const h=dh+180,speed=[.43,1.1,1.9][a.z],py=((a.seed*h-p*h*speed+t*[4,8,13][a.z])%h+h)%h-90;
+      const x=a.side?dw-gutter*(.24+.47*a.seed):gutter*(.24+.47*a.seed),size=a.size*(dw<700?.54:1),angle=t*(.13+a.z*.05)+p*7*speed+a.phase;
+      ctx.save();ctx.translate(x,py);ctx.rotate(angle*.35+boost*.17);
+      ctx.lineWidth=a.z===2?1.15:.7;ctx.strokeStyle=dark?'#83a7ff':'#2d5cff';ctx.fillStyle=dark?'#8badff':'#315fff';ctx.globalAlpha=[.16,.27,.43][a.z]*(dw<700?.6:1);
+      if(a.type===0){ctx.beginPath();ctx.arc(0,0,size*.4,0,Math.PI*2);ctx.fill();ctx.globalAlpha*=.5;ctx.beginPath();ctx.arc(0,0,size*1.7,0,Math.PI*2);ctx.stroke();}
+      else if(a.type===1){ctx.beginPath();for(let k=0;k<6;k++){const q=angle+k*Math.PI/3,px=Math.cos(q)*size,yy=Math.sin(q)*size*.58;k?ctx.lineTo(px,yy):ctx.moveTo(px,yy);}ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(-size*.7,0);ctx.lineTo(size*.7,0);ctx.stroke();}
+      else {const c=Math.cos(angle),ss=Math.sin(angle),verts=[];for(const z of [-1,1])for(const yy of [-1,1])for(const xx of [-1,1]){const x1=xx*c-z*ss,z1=xx*ss+z*c,y1=yy*.85+z1*.28,k=4/(5+z1);verts.push([x1*size*k*.7,y1*size*k*.7]);}ctx.beginPath();for(let j=0;j<8;j++)for(const bit of [1,2,4])if(j<(j^bit)){ctx.moveTo(...verts[j]);ctx.lineTo(...verts[j^bit]);}ctx.stroke();}
+      ctx.restore();
+    }
+    canvas.dataset.progress=p.toFixed(3);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
 </body></html>
