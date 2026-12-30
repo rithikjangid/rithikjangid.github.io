@@ -21,7 +21,7 @@ function styleRoom(i=0){
  let chosen=[];function update(){
  chosen=all('[data-piece]:checked').map(x=>+x.value);
  q('#v-add').textContent='Add set · '+money(chosen.reduce((t,id)=>t+items[id-1].price,0));q('#v-add').disabled=!chosen.length;
- q('#v-edit').replaceChildren();chosen.forEach(id=>{let a=btn('#v-edit',items[id-1].name,()=>{close();quickView(id)},'');a.insertAdjacentHTML('afterbegin',art(items[id-1]))})}
+ q('#v-edit').replaceChildren();chosen.forEach(id=>{let a=btn('#v-edit',items[id-1].name,()=>{close();quickView(id)},'');a.insertAdjacentHTML('afterbegin',art(items[id-1]));a.setAttribute('aria-label',items[id-1].name)})}
  all('[data-piece]').forEach(el=>el.onchange=update);update();q('#v-add').onclick=()=>{chosen.forEach(id=>bag[id]=(bag[id]||0)+1);persistBag();close();openBag()}
 }
 const quick=window.quickView;window.quickView=id=>{

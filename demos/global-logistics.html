@@ -26,7 +26,7 @@ const {q,all,h,reduced,box,close,panel,end,btn,init,file,printBtn,jump}=window.t
 function fleet(){
  let timer=null,fraction=0,last=0,span=3000;
  const pick=()=>ship.find(x=>x.id===selected);
- panel('Fleet tracker',`<div class="v-stack"><div class="v-line"><div class="v-actions"><button id="v-play" class="v-main">▷ Simulate delivery</button><button id="v-step">Advance once</button></div><button id="v-reset">Reset simulation</button></div>
+ panel('Fleet tracker',`<div class="v-stack"><div class="v-line"><div class="v-actions"><button id="v-play" class="v-main">▷ Simulate delivery</button><button id="v-step">Advance once</button></div><button id="v-reset">Reset fleet</button></div>
  <div id="v-map"></div><div id="v-trip" class="v-line" aria-live="polite"></div><div class="v-kpi" id="v-fleet"></div><small>Choose a route or vehicle. One milestone every three seconds during playback. Positions and times are simulated.</small></div>`);
  const shapes=[[[.04,.22],[.12,.12],[.25,.14],[.36,.26],[.28,.46],[.24,.50],[.18,.44],[.10,.39]],[[.23,.54],[.34,.56],[.39,.69],[.30,.94],[.26,.83]],[[.43,.29],[.48,.19],[.55,.23],[.58,.35],[.50,.44],[.44,.42]],[[.45,.45],[.56,.43],[.61,.59],[.52,.85],[.46,.73]],[[.56,.18],[.72,.14],[.9,.24],[.97,.4],[.85,.55],[.79,.70],[.68,.58],[.6,.44]],[[.79,.72],[.93,.69],[.97,.81],[.87,.89],[.80,.81]]];
  function display(){
@@ -40,9 +40,9 @@ function fleet(){
  q('#v-play').disabled=q('#v-step').disabled=s.stage>=4;move()
  }
  function move(){ship.forEach((a,i)=>{let path=q('#v-route'+i),p=path.getPointAtLength(path.getTotalLength()*(a.stage+(a===pick()&&!reduced?fraction:0))/4);q('#v-c'+i).setAttribute('transform','translate('+p.x+' '+p.y+')')});q('#v-meter').value=pick().stage+fraction}
- function pause(){cancelAnimationFrame(timer);timer=null;q('#v-play').textContent='▷ Simulate delivery'}
- function tick(t){if(timer===null)return;fraction+=Math.max(0,Math.min(120,t-last))/span;last=t;if(fraction>=1){advance();fraction=0;display();if(pick().stage===4)return pause()}else move();timer=requestAnimationFrame(tick)}
- q('#v-play').onclick=()=>{if(timer!==null)return pause();last=performance.now();q('#v-play').textContent='Ⅱ Pause';timer=requestAnimationFrame(tick)};
+ function pause(){clearInterval(timer);timer=null;q('#v-play').textContent='▷ Simulate delivery'}
+ function tick(){if(timer===null)return;let t=performance.now();fraction+=(t-last)/span;last=t;while(fraction>=1){advance();fraction-=1;if(pick().stage===4){fraction=0;display();return pause()}display()}move()}
+ q('#v-play').onclick=()=>{if(timer!==null)return pause();last=performance.now();q('#v-play').textContent='Ⅱ Pause';timer=setInterval(tick,reduced?250:40)};
  q('#v-step').onclick=()=>{pause();fraction=0;advance();display()};q('#v-reset').onclick=()=>{pause();fraction=0;resetSimulation();display()};end(pause);display()
 }
 init('Compass Logistics','Fleet tracker',fleet,[['Follow a route','Choose a vehicle or a line on the map to see a journey.'],['Simulate delivery','Press play to advance through milestones. Pause or reset the simulation at any time.'],['Review operations','Inspect the selected shipment and its timestamped events, then export the fleet.',()=>jump('#timeline'),'See milestones']],'.pagehead>.row');

@@ -33,7 +33,7 @@ function conditions(){
  if(running)return toast('Wait for this run to finish');
  const r=rules(),support=currentScenario==='support';
  panel('Conditional review',`<form id="v-rule" class="v-stack"><strong>${scenarios[currentScenario].name}</strong><label class="v-check"><input type="checkbox" id="v-enable" ${r.on?'checked':''}>Use a condition for human review</label>
- <label>${support?'Review if the ticket mentions':'Review at or above (USD)'}<input required id="v-threshold" ${support?'type="text" maxlength="50"':'type="number" min="0" step="0.01"'} value="${h(support?r.keyword:r.min)}"></label><div class="v-card"><strong>If matched → Prepare review task</strong><p>Otherwise → Bypass review and continue. Missing ${support?'text':'amounts'} always requires review. This is a dry run.</p></div>
+ <label>${support?'Review if the ticket mentions':'Review at or above (USD)'}<input required id="v-threshold" ${support?'type="text" maxlength="50"':'type="number" min="0" step="0.01"'} value="${h(support?r.keyword:r.min)}"></label><div class="v-card"><strong>If matched → Prepare review task</strong><p>Otherwise → Bypass review and continue. Missing ${support?'text':'amount information'} always requires review. This is a dry run.</p></div>
  <label>Sample input<textarea rows="4" id="v-sample">${h(q('#payload').value)}</textarea></label><button class="v-main">Save condition & input</button></form>`,'v-narrow');
  q('#v-rule').onsubmit=e=>{e.preventDefault();let v=q('#v-threshold').value.trim();if(!v)return;r.on=q('#v-enable').checked;if(support)r.keyword=v;else r.min=+v;saveLocal('relay-rule-'+currentScenario,r);q('#payload').value=q('#v-sample').value;close();render();toast('Condition saved for this workflow')}
 }
