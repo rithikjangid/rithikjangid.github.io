@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Interactive Demos | Rithik Jangid</title>
+<meta name="description" content="Explore 12 interactive projects by Rithik Jangid, including a luxury auto showroom, a homeware store, business dashboards and workflow automation.">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="https://rithikjangid.github.io/demos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rithik Jangid — 12 interactive demos">
+<meta property="og:description" content="Try a luxury showroom, browse a homeware store, build a quote or run an automation. Explore all 12 projects in your browser.">
+<meta property="og:image" content="https://rithikjangid.github.io/demos/gallery-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AUREL Residences, Vertex, ASTRA and FORME project previews">
+<meta property="og:url" content="https://rithikjangid.github.io/demos/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="../DMSans_700Bold.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:DM;src:url('../DMSans_400Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('../DMSans_700Bold.woff') format('woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#1e1f1b;--muted:#64655f;--line:#d9d9d2;--accent:#e9542a;--paper:#faf9f6;--space:clamp(20px,5vw,92px)}
+html{color:var(--ink);background:var(--paper);font:16px/1.5 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body,h1,h2,p,ul{margin:0}
+a{color:inherit;text-decoration:none}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid #be4123;outline-offset:5px}
+[hidden]{display:none!important}
+.wrap{width:calc(100% - 2 * var(--space));max-width:1540px;margin:auto}
+header,.identity,nav,.talk,.button,.headline,.tools,.categories,.view,.share,.info,.back,.credits,.folk{display:flex;align-items:center}
+header,.headline,.tools,.info,.credits,.folk{justify-content:space-between}
+header{min-height:88px;border-bottom:1px solid var(--line)}
+.identity{font-size:21px;letter-spacing:-.95px;font-weight:700;gap:12px}
+.bloom{display:inline-block;flex:0 0 auto;width:32px;height:32px;background:repeating-conic-gradient(from -8deg,var(--accent) 0deg 16deg,transparent 16deg 30deg);border-radius:50%;position:relative;transition:transform .6s cubic-bezier(.2,.7,.15,1)}
+.bloom:after{content:"";position:absolute;inset:35%;background:var(--accent);border-radius:50%}
+.identity:hover .bloom{transform:rotate(75deg)}
+nav{gap:34px;font-size:14px;font-weight:700}
+.portfolio:hover,.back:hover{color:#b13716}
+.talk,.button{background:var(--ink);color:white;gap:17px;border-radius:40px;line-height:1;padding:15px 22px;transition:background .2s}
+.talk:hover,.button:hover{background:#b93d1d}
+.arrow{display:inline-block;width:.8em;height:.8em;position:relative;border-top:1.75px solid;border-right:1.75px solid;flex-shrink:0}
+.arrow:before{content:"";display:block;position:absolute;right:0;top:-.5px;width:138%;height:1.75px;background:currentColor;transform-origin:right center;transform:rotate(-45deg)}
+.headline{gap:20px;padding:clamp(42px,4.8vw,80px) 0 clamp(33px,3.5vw,64px);align-items:flex-end}
+h1{font-size:clamp(64px,7vw,113px);font-weight:400;line-height:1.03;letter-spacing:-.077em}
+h1 em{font:italic 1.06em/.9 Georgia,"Times New Roman",serif;letter-spacing:-.066em}
+h1 span{color:var(--accent)}
+.share{border:1px solid #cacbc3;border-radius:40px;padding:12px 19px;gap:11px;font-size:13px;font-weight:700;margin-bottom:6px;transition:background .2s}
+.share:hover,.view button:hover,.categories button:not([aria-pressed=true]):hover{background:#eeede7;color:var(--ink)}
+.copy-icon{height:14px;width:13px;position:relative;display:block}
+.copy-icon:before,.copy-icon:after{content:"";position:absolute;top:0;right:0;width:8px;height:9px;border:1.4px solid;border-radius:2px}
+.copy-icon:after{top:3px;right:4px;background:var(--paper)}
+.tools{gap:12px;margin-bottom:25px}
+.categories{gap:6px;flex-wrap:wrap}
+.categories button{color:var(--muted);font-size:14px;font-weight:700;border-radius:24px;padding:10px 17px;line-height:20px;white-space:nowrap;transition:color .2s,background .2s}
+.categories button[aria-pressed=true]{background:var(--ink);color:#fff}
+.categories sup{font-size:10px;margin-left:5px;line-height:0;opacity:.8;vertical-align:4px}
+.view{gap:3px}
+.view button{border-radius:9px;width:40px;height:40px;display:grid;place-items:center;color:#787973}
+.view button[aria-pressed=true]{color:var(--ink);background:#eae9e3}
+.grid-icon,.list-icon{display:block;width:17px;height:17px}
+.grid-icon{background:linear-gradient(currentColor 0 0) left top / 7px 7px no-repeat,linear-gradient(currentColor 0 0) right top / 7px 7px no-repeat,linear-gradient(currentColor 0 0) left bottom / 7px 7px no-repeat,linear-gradient(currentColor 0 0) right bottom / 7px 7px no-repeat}
+.list-icon{height:14px;border-top:2px solid;border-bottom:2px solid;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat}
+.gallery{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(33px,3.5vw,60px) clamp(18px,1.85vw,32px)}
+.project{display:block;border-radius:13px}
+.art{display:flex;align-items:center;justify-content:center;aspect-ratio:1.55;overflow:hidden;position:relative;background:var(--matte,#eceae4);border-radius:13px;isolation:isolate}
+.art:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #1217100b;border-radius:inherit;pointer-events:none}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.2,.65,.2,1)}
+.mounted{background:linear-gradient(125deg,#ffffff30,transparent 57%,#0001),var(--matte)}
+.mounted img{width:87%;height:auto;box-shadow:0 16px 26px -10px #222b3938,0 2px 4px #1a203312;border-radius:6px;outline:1px solid #1a203310}
+.astra{background:#161616}
+.astra:before{content:"ASTRA";position:absolute;top:7%;left:6%;font-weight:700;color:#fff;letter-spacing:.3em;font-size:clamp(10px,1vw,16px);z-index:1}
+.astra img{object-position:49% 50%}
+.aurel img{object-position:22% 0}
+.vale img{object-position:center 52%}
+.info{margin-top:16px;gap:14px;align-items:flex-start}
+.info div{min-width:0}
+h2{font-weight:700;font-size:clamp(20px,1.55vw,26px);letter-spacing:-.045em;line-height:1.26}
+.info p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:4px}
+.launch{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #d2d3cb;flex:none;margin-top:1px;font-size:14px;transition:color .22s,border-color .22s,background .22s}
+.project:focus-visible .launch{background:var(--ink);color:white;border-color:var(--ink)}
+@media(hover:hover){.project:hover .launch{background:var(--ink);border-color:var(--ink);color:white}.project:hover img{transform:scale(1.045)}}
+.gallery.rows{display:block;border-top:1px solid var(--line)}
+.rows .project{display:flex;gap:clamp(18px,3vw,50px);align-items:center;padding:17px 0;border-bottom:1px solid var(--line);border-radius:0}
+.rows .art{width:clamp(115px,11vw,155px);flex:none;border-radius:7px}
+.rows .astra:before{display:none}
+.rows .info{margin:0;align-items:center;flex:1}
+.rows .info div{flex:1;display:grid;grid-template-columns:1.1fr 1.5fr;align-items:center;gap:18px}
+.rows .info p{margin:0}
+footer{padding-top:clamp(55px,7vw,120px)}
+.folk{gap:22px;border-top:1px solid var(--line);padding:clamp(36px,5vw,74px) 0}
+.folk h2{font-weight:400;font-size:clamp(34px,3.8vw,66px);letter-spacing:-.06em}
+.button{font-size:15px;font-weight:700;padding:18px 24px;flex:none}
+.credits{font-size:13px;color:var(--muted);padding:22px 0 32px;gap:16px;border-top:1px solid var(--line)}
+.back{color:var(--ink);gap:9px;font-weight:700;white-space:nowrap}
+.back .arrow{transform:rotate(-45deg);margin-top:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#manual{width:100%;max-width:390px;font:inherit;background:white;padding:12px;border:1px solid var(--line);border-radius:6px;margin:0 0 20px auto;display:block}
+@media(max-width:1040px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.categories button{font-size:13px;padding:10px 13px}.headline{padding:40px 0}.share{margin-bottom:1px}.rows .info div{display:block}.rows .info p{margin-top:4px}}
+@media(max-width:760px){header{min-height:74px}.identity{font-size:18px;gap:8px}.bloom{width:27px;height:27px}nav{gap:16px}.talk{padding:13px 15px;font-size:13px;gap:13px}.headline{padding:35px 0 24px;align-items:center}h1{font-size:clamp(43px,8.4vw,62px)}.share{padding:12px 13px}.share span:last-child{display:none}.tools{flex-wrap:wrap;gap:14px}.categories{gap:4px}.categories button{padding:9px 12px}.info{margin-top:12px}.info p{font-size:13px}.info h2{font-size:19px}.launch{width:31px;height:31px;font-size:12px}.folk{flex-wrap:wrap}.button{padding:15px 18px;font-size:14px}}
+@media(max-width:690px){.wrap{width:calc(100% - 38px)}.tools{margin-bottom:19px;flex-wrap:nowrap;gap:8px}.categories{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 12px 4px 0;mask-image:linear-gradient(to right,black calc(100% - 10px),transparent)}.categories::-webkit-scrollbar{display:none}.categories button:focus-visible{outline-offset:-3px}.view{padding-left:5px;border-left:1px solid var(--line)}.view button{height:35px;width:34px}.grid-icon{transform:scale(.88)}.list-icon{transform:scale(.9)}.gallery{grid-template-columns:1fr;row-gap:31px}.info h2{font-size:21px}.info p{font-size:14px}.launch{height:35px;width:35px}.rows .art{width:92px}.rows .project{gap:13px}.rows .info{gap:7px}.rows h2{font-size:17px}.rows p{font-size:12px}.rows .launch{border:none;width:20px}.portfolio{display:none}.credits{font-size:12px}.folk h2{font-size:35px}.astra:before{font-size:13px}}
+@media(max-width:490px){.headline{gap:8px}h1{font-size:clamp(32px,9.5vw,46px)}.share{padding:11px}.bloom{width:24px;height:24px}.talk{font-size:12px;padding:12px 13px}.rows .art{width:77px}.rows .info h2{font-size:16px}.rows .info p{font-size:12px}.identity{font-size:17px}.categories button{font-size:13px;padding:10px 12px}.rows .launch{width:15px}.art{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+<a class="identity" href="../" aria-label="Rithik Jangid portfolio"><span class="bloom" aria-hidden="true"></span>Rithik Jangid</a>
+<nav aria-label="Portfolio links"><a class="portfolio" href="../">Portfolio</a><a class="talk" href="../#contact">Get in touch <i class="arrow" aria-hidden="true"></i></a></nav>
+</header>
+<main>
+<div class="headline">
+<h1>Interactive <em>demos</em><span>.</span></h1>
+<button class="share" id="copy" title="Copy gallery link" aria-label="Copy gallery link" hidden><span class="copy-icon" aria-hidden="true"></span><span>Copy gallery link</span></button>
+</div>
+<input id="manual" type="text" aria-label="Select and copy the gallery link" readonly hidden>
+<div class="tools" id="tools" hidden>
+<div class="categories" role="group" aria-label="Filter demos">
+<button data-filter="all" aria-pressed="true">All demos<sup>12</sup></button>
+<button data-filter="web" aria-pressed="false">Websites</button>
+<button data-filter="app" aria-pressed="false">Business apps</button>
+<button data-filter="auto" aria-pressed="false">Automation</button>
+<button data-filter="brand" aria-pressed="false">Branding</button>
+</div>
+<div class="view" role="group" aria-label="Gallery layout">
+<button aria-label="Grid view" aria-pressed="true" title="Grid view" data-view="grid"><i class="grid-icon" aria-hidden="true"></i></button>
+<button aria-label="List view" aria-pressed="false" title="List view" data-view="list"><i class="list-icon" aria-hidden="true"></i></button>
+</div>
+</div>
+<p id="report" class="sr-only" role="status"></p>
+<ul class="gallery" id="work" aria-label="Interactive demos, open in a new tab">
+<li data-category="web">
+<a class="project" href="global-realty.html" target="_blank" rel="noopener">
+<div class="art aurel"><img src="show-aurel.webp" alt="" fetchpriority="high" decoding="async"></div>
+<div class="info"><div><h2>AUREL Residences</h2><p>Real estate · Property comparison</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="app">
+<a class="project" href="global-saas.html" target="_blank" rel="noopener">
+<div class="art vertex mounted" style="--matte:#bcc9e3"><img src="show-vertex.webp" alt="" loading="eager" decoding="async"></div>
+<div class="info"><div><h2>Vertex Analytics</h2><p>SaaS dashboard · Revenue forecasting</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="web">
+<a class="project" href="global-car.html" target="_blank" rel="noopener">
+<div class="art astra"><img src="show-astra.webp" alt="" loading="eager" decoding="async"></div>
+<div class="info"><div><h2>ASTRA Showroom</h2><p>Automotive · Vehicle configurator</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="web">
+<a class="project" href="premium-shop.html" target="_blank" rel="noopener">
+<div class="art forme mounted" style="--matte:#e6d5bd"><img src="show-forme.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>FORME Store</h2><p>E-commerce · Homeware and lighting</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="app">
+<a class="project" href="eco-mitra.html" target="_blank" rel="noopener">
+<div class="art eco mounted" style="--matte:#c2d7c7"><img src="show-eco.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Eco Mitra</h2><p>Business dashboard · Quotes and GST</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="brand">
+<a class="project" href="branding-showcase.html" target="_blank" rel="noopener">
+<div class="art vale"><img src="show-vale.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Studio Vale</h2><p>Brand identity · Packaging and design</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="auto">
+<a class="project" href="ai-enquiry.html" target="_blank" rel="noopener">
+<div class="art flowdesk mounted" style="--matte:#d9d1ec"><img src="show-flowdesk.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Flowdesk</h2><p>Enquiry management · Lead routing</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="web">
+<a class="project" href="creative-agency.html" target="_blank" rel="noopener">
+<div class="art outline"><img src="show-outline.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>OUTLINE Studio</h2><p>Creative agency · Case studies and briefs</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="app">
+<a class="project" href="global-logistics.html" target="_blank" rel="noopener">
+<div class="art compass mounted" style="--matte:#bcd2d4"><img src="show-compass.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Compass Logistics</h2><p>Shipment tracking · Delivery updates</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="app">
+<a class="project" href="clinic.html" target="_blank" rel="noopener">
+<div class="art clinic mounted" style="--matte:#c9dce9"><img src="show-clinic.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Wellnest Clinic</h2><p>Healthcare · Appointment scheduling</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="auto">
+<a class="project" href="global-workflow.html" target="_blank" rel="noopener">
+<div class="art relay mounted" style="--matte:#d8cfe8"><img src="show-relay.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Relay Studio</h2><p>Workflow builder · Automation testing</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+<li data-category="auto">
+<a class="project" href="global-documents.html" target="_blank" rel="noopener">
+<div class="art papertrail mounted" style="--matte:#c5d6cf"><img src="show-papertrail.webp" alt="" loading="lazy" decoding="async"></div>
+<div class="info"><div><h2>Papertrail</h2><p>Invoice processing · Data validation</p></div><span class="launch" aria-hidden="true"><i class="arrow"></i></span></div>
+<span class="sr-only">Open demo in a new tab</span>
+</a>
+</li>
+</ul>
+</main>
+<footer>
+<div class="folk"><h2>Have a project in mind?</h2><a href="../#contact" class="button">Get in touch <i class="arrow" aria-hidden="true"></i></a></div>
+<div class="credits"><p>Rithik Jangid · These demos use sample data. No real bookings or payments are made.</p><a class="back" href="#top">Back to top <i class="arrow" aria-hidden="true"></i></a></div>
+</footer>
+</div>
+<script>
+const select = s => document.querySelector(s)
+const work = select('#work'), statusText = select('#report')
+const filters = Array.from(document.querySelectorAll('[data-filter]'))
+const layouts = Array.from(document.querySelectorAll('[data-view]'))
+const copy = select('#copy'), manual = select('#manual')
+function display(group) {
+  let n = 0
+  for (const card of work.children) {
+    card.hidden = group !== 'all' && card.dataset.category !== group
+    if (!card.hidden) n++
+  }
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === group)))
+  statusText.textContent = n + (n === 1 ? ' demo' : ' demos') + ' shown'
+}
+function layout(view) {
+  work.classList.toggle('rows', view === 'list')
+  layouts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)))
+}
+filters.forEach(b => b.addEventListener('click', () => display(b.dataset.filter)))
+layouts.forEach(b => b.addEventListener('click', () => layout(b.dataset.view)))
+let timer
+copy.addEventListener('click',async () => {
+  const url = select('link[rel="canonical"]').href
+  clearTimeout(timer)
+  manual.hidden = true
+  try {
+    await navigator.clipboard.writeText(url)
+    copy.lastElementChild.textContent = 'Link copied'
+    copy.firstElementChild.className = ''
+    copy.firstElementChild.textContent = '✓'
+    statusText.textContent = 'Gallery link copied'
+    timer = setTimeout(() => {
+      copy.lastElementChild.textContent = 'Copy gallery link'
+      copy.firstElementChild.textContent = ''
+      copy.firstElementChild.className = 'copy-icon'
+    },2000)
+  } catch {
+    manual.hidden = false
+    manual.value = url
+    manual.focus()
+    manual.select()
+    statusText.textContent = 'Select the gallery address to copy it'
+  }
+})
+select('#tools').hidden = copy.hidden = false
+</script>
+</body>
+</html>
