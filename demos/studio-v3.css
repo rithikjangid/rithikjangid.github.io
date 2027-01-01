@@ -56,3 +56,18 @@ body[data-demo=shop] .hero-copy .v-launch{padding:15px 21px}.property-info .row{
 body:has(#modal.modal:not([hidden]) .dialog) .v-dock{display:none}
 .v-dialog button{white-space:normal;overflow-wrap:anywhere}.v-dialog .v-top>div{min-width:0}.v-dialog .v-cap{display:block;margin-bottom:6px}.v-dialog button[aria-pressed=true]:disabled{color:#4a615c;background:#e5eae8}
 @media(max-width:480px){body[data-project=realty] .hero-content .btn,body[data-project=realty] .hero-content .v-launch{width:100%;justify-content:center}.v-dialog .v-line{row-gap:12px}#v-edit button{width:100%;justify-content:flex-start}.v-dialog .v-kpi .v-card{padding:10px}.v-dialog input[type=range]{height:28px}}
+
+/* Shared craft pass: quiet hierarchy, readable controls, and accessible motion.
+   Individual project palettes and art directions remain intact. */
+.v-dock{border-radius:14px;padding:4px;box-shadow:0 5px 18px #0003}.v-dock :is(a,button){border-radius:9px}
+.v-dialog{border-radius:14px;box-shadow:0 14px 48px #14191745}.v-dialog::backdrop{backdrop-filter:blur(3px)}
+.v-dialog .v-top{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.v-dialog .v-top h2{letter-spacing:-.025em}.v-dialog .v-top .v-x{border-radius:8px}
+.v-dialog .v-card{border-radius:9px;box-shadow:none}.v-dialog .v-intro{line-height:1.6;max-width:65ch}
+.v-dialog :is(input,select,textarea){border-radius:6px}.v-dialog :is(button,a){border-radius:7px}
+.v-dialog :is(th,td){vertical-align:middle;font-variant-numeric:tabular-nums}.v-dialog th{text-align:left;letter-spacing:.01em}
+body:is([data-demo],[data-project]) :is(a,button,input,textarea,select):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body:is([data-project=workflow],[data-project=saas],[data-project=logistics],[data-project=documents]) .workspace .card{border-radius:10px;box-shadow:none}
+body:is([data-project=workflow],[data-project=saas],[data-project=logistics],[data-project=documents]) .pagehead h1{letter-spacing:-.035em;line-height:1.15}
+body:is([data-project=workflow],[data-project=saas],[data-project=logistics],[data-project=documents]) :is(.kpi strong,td){font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.v-dialog[open],.v-dialog *,#flow .node.running+.connector:before{animation-duration:.01ms!important;transition-duration:.01ms!important}.v-launch:hover,.v-dialog :is(button,a):enabled:hover{transform:none}}
