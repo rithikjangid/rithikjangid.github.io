@@ -27,4 +27,34 @@ const original=showProject;showProject=function(i){original(i);btn('.project-mod
 init('Studio Vale','Customize packaging',()=>packaging(),[['Design a pack','Choose one of six identities and rotate the box to see each face.'],['Shape the identity','Change the wordmark, stock and ink. Try a logo reveal and save your design tokens.',()=>packaging(3),'Edit Blue Hour'],['Explore all concepts','Open a project for its palette and concept guide.',()=>jump('#projects'),'Projects']],'.brandhero>div');
 
 })();
-</script></body></html>
+</script>
+<script>
+(()=>{
+const style=document.createElement('style');style.textContent=`
+#design-study{padding:60px 6%;border-top:1px solid #ded8cd;background:#f8f6f0;color:#292521}
+#design-study h2{font:400 clamp(34px,5vw,60px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:10px 0 16px}
+#design-study .study-intro{max-width:680px;font-size:17px;line-height:1.65;color:#625b51}
+#design-study .study-meta{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#625b51}
+#design-study .study-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin:28px 0}
+#design-study .study-poster{min-height:340px;background:#213b31;color:#f1eee1;padding:38px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+#design-study .study-poster span,#design-study .study-poster small{font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;z-index:1}
+#design-study .study-poster b{font:400 clamp(45px,7vw,88px)/.92 Georgia,serif;letter-spacing:-.06em;z-index:1}
+#design-study .study-poster:after{content:'';position:absolute;width:230px;height:300px;border:1px solid #b7c5a3;border-radius:100% 0 100% 0;right:-50px;bottom:-70px;transform:rotate(-22deg);opacity:.5}
+#design-study .study-stack{display:grid;gap:12px;grid-template-rows:1fr 1fr}
+#design-study .study-label{background:#dfcfad;color:#213b31;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:155px;border:12px solid #f1eee1;outline:1px solid #ded8cd;outline-offset:-1px}
+#design-study .study-label b{font:400 39px/1 Georgia,serif;letter-spacing:-.07em}
+#design-study .study-label small,#design-study .study-card small{font:11px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+#design-study .study-card{background:#b7c5a3;color:#213b31;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:30px;min-height:150px}
+#design-study .study-card strong{font:400 40px/1 Georgia,serif;letter-spacing:-.07em}
+#design-study .study-decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid #ded8cd;padding-top:24px}
+#design-study .study-decisions h3{font:700 14px Arial,sans-serif;margin:0 0 10px;color:#292521}
+#design-study .study-decisions p{font:15px/1.65 Arial,sans-serif;color:#625b51;margin:0}
+body[data-demo=brand] .botanical{animation:none}body[data-demo=brand] .brandhero h1{font-size:clamp(50px,7vw,96px)}
+@media(max-width:700px){#design-study .study-grid,#design-study .study-decisions{grid-template-columns:1fr}#design-study .study-poster{min-height:285px;padding:28px}#design-study .study-card{padding:24px}}
+`;document.head.append(style);
+const target=document.querySelector('#projects'); if(!target)return;
+target.insertAdjacentHTML('beforebegin',`<section id="design-study" aria-labelledby="study-title"><div class="study-meta">Verda / independent concept study</div><h2 id="study-title">One identity, three applications.</h2><p class="study-intro">The brief: create a calm botanical tea identity that stays recognizable on a shelf, on a printed card and in a campaign. This is a fictional design exercise, not a commissioned project.</p><div class="study-grid"><div class="study-poster" aria-label="Verda campaign poster"><span>verda. &nbsp; / &nbsp; botanical tea</span><b>Make time<br>for stillness.</b><small>Chamomile &amp; lemon balm &nbsp; · &nbsp; Evening blend</small></div><div class="study-stack"><div class="study-label" aria-label="Verda packaging label"><small>Botanical infusion &nbsp; / &nbsp; No. 01</small><b>verda.</b><small>Evening blend &nbsp; · &nbsp; 30 g</small></div><div class="study-card" aria-label="Verda printed insert"><strong>verda.</strong><small>A moment for you.<br>Steep 4–6 minutes.</small></div></div></div><div class="study-decisions"><div><h3>Typography</h3><p>A low-contrast editorial serif gives warmth; a compact sans-serif handles product details at small sizes.</p></div><div><h3>Colour</h3><p>Forest green anchors the identity. Oat paper and sage create distinct applications without introducing unrelated colours.</p></div><div><h3>Composition</h3><p>Keep the wordmark and reading order consistent. Use the botanical contour sparingly so the product and message remain the focus.</p></div></div></section>`);
+const intro=document.querySelector('.brandhero .mini'); if(intro)intro.textContent='AI-assisted independent concepts, with design rationale and working applications.';
+})();
+</script>
+</body></html>
