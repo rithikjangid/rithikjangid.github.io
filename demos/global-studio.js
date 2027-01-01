@@ -1,7 +1,28 @@
 'use strict';
+// Check browser-local data before rendering it. No production authorization is implied.
+const globalText=(v,max=1000)=>typeof v==='string'&&v.length<=max;
+const globalObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const globalInt=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const globalList=(v,fn,max=500)=>Array.isArray(v)&&v.length<=max&&v.every(fn);
+function checkedLocal(key,v,fallback){
+ if(key.startsWith('luxury-flow-'))return globalList(v,x=>globalObject(x)&&globalInt(x.id,1,Number.MAX_SAFE_INTEGER)&&['trigger','extract','classify','review','crm','delay','notify','validate','invoice','verify','triage'].includes(x.type)&&globalText(x.label,40)&&globalText(x.config,120),12)&&new Set(v.map(x=>x.id)).size===v.length;
+ if(key.startsWith('relay-rule-'))return globalObject(v)&&typeof v.on==='boolean'&&typeof v.min==='number'&&Number.isFinite(v.min)&&v.min>=0&&v.min<=1e9&&globalText(v.keyword,120);
+ if(key==='luxury-shipments')return globalList(v,x=>globalObject(x)&&typeof x.id==='string'&&/^CP-\d+$/.test(x.id)&&['Ocean','Air'].includes(x.mode)&&globalText(x.from,100)&&globalText(x.to,100)&&globalText(x.eta,30)&&globalInt(x.stage,0,4)&&['Booked','Delayed','In transit','Delivered'].includes(x.status)&&globalList(x.route,r=>globalText(r,100),10),20)&&v.length>0;
+ if(key==='luxury-events')return globalList(v,x=>globalObject(x)&&typeof x.id==='string'&&/^CP-\d+$/.test(x.id)&&globalText(x.note,200)&&globalText(x.time,80),40);
+ if(key==='showroom-saved'||key==='real-fav')return globalList(v,x=>globalInt(x,0,30),30);
+ if(key.endsWith('-dark'))return typeof v==='boolean';
+ return true;
+}
+function readLocalChecked(key,fallback){try{let raw=localStorage.getItem('rj-global-'+key);if(raw===null||raw.length>1048576)return fallback;let v=JSON.parse(raw);if(!checkedLocal(key,v,fallback))return fallback;
+ // Shipment route and display data are fictional fixed fixtures, not editable fields.
+ if(key==='luxury-shipments'){if(!Array.isArray(fallback))return fallback;return fallback.map(base=>{let saved=v.find(x=>x.id===base.id);return saved?{...base,stage:saved.stage,status:saved.status}:{...base}})}
+ return v}catch{return fallback}}
+function writeLocalChecked(key,v){try{let raw=JSON.stringify(v);if(raw.length<=1048576&&checkedLocal(key,v))localStorage.setItem('rj-global-'+key,raw)}catch{}}
+document.addEventListener('submit',e=>{let f=e.target;if(!(f instanceof HTMLFormElement))return;for(let c of f.elements){if(c.disabled||!['INPUT','TEXTAREA'].includes(c.tagName)||['checkbox','radio','button','submit','file','hidden','range','color'].includes(c.type))continue;let cap=c.tagName==='TEXTAREA'?10000:300;if(c.value.length>cap||(c.required&&c.type!=='number'&&!c.value.trim())||(c.type==='number'&&c.value!==''&&(!Number.isFinite(c.valueAsNumber)||Math.abs(c.valueAsNumber)>1e9))){e.preventDefault();e.stopImmediatePropagation();c.focus();toast('Please use a valid, shorter value.');break;}}},true);
+
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)], E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=(n,cur='USD')=>new Intl.NumberFormat('en-US',{style:'currency',currency:cur,maximumFractionDigits:0}).format(n), fmt=n=>new Intl.NumberFormat('en-US').format(n);
-function getLocal(key,fallback){try{return JSON.parse(localStorage.getItem('rj-global-'+key))??fallback}catch{return fallback}}
-function saveLocal(key,val){try{localStorage.setItem('rj-global-'+key,JSON.stringify(val))}catch{}}
+function getLocal(key,fallback){return readLocalChecked(key,fallback)}
+function saveLocal(key,val){writeLocalChecked(key,val)}
 let toastTimer;function toast(msg){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),2900)}
 function download(name,text,type='text/plain'){let url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Download ready')}
 function modal(title,html){let m=$('#modal');if(!m){m=document.createElement('div');m.id='modal';m.className='modal';document.body.append(m);m.addEventListener('click',e=>{if(e.target===m)closeModal()})}m.innerHTML='<section class="dialog" role="dialog" aria-modal="true" aria-label="'+E(title)+'"><div class="between" style="margin-bottom:18px"><h2>'+E(title)+'</h2><button class="close" aria-label="Close dialog" onclick="closeModal()">×</button></div>'+html+'</section>';m.hidden=false;m.querySelector('.close').focus()}
